@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-26",
+ "updated": "2026-11-30",
  "carrier": "FESCO",
  "routes": [
   {
@@ -9,7 +9,7 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 3,
-   "n": 6,
+   "n": 7,
    "freq_per_week": 1.0
   },
   {
@@ -19,7 +19,7 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 3,
-   "n": 3,
+   "n": 4,
    "freq_per_week": 1.0
   },
   {
@@ -29,8 +29,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 3,
-   "n": 7,
-   "freq_per_week": 1.1
+   "n": 8,
+   "freq_per_week": 1.0
   },
   {
    "line": "Лист1",
@@ -39,7 +39,7 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 3,
-   "n": 10,
+   "n": 9,
    "freq_per_week": 1.4
   },
   {
@@ -49,8 +49,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 4,
-   "n": 6,
-   "freq_per_week": 1.1
+   "n": 7,
+   "freq_per_week": 1.0
   },
   {
    "line": "Лист1",
@@ -59,7 +59,7 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 5,
-   "n": 6,
+   "n": 7,
    "freq_per_week": 1.0
   },
   {
@@ -69,8 +69,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 6,
-   "n": 6,
-   "freq_per_week": 1.1
+   "n": 7,
+   "freq_per_week": 1.0
   },
   {
    "line": "Лист1",
@@ -79,7 +79,17 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 7,
-   "n": 6,
+   "n": 7,
+   "freq_per_week": 1.0
+  },
+  {
+   "line": "Лист1",
+   "cn": "SHANTOU",
+   "cn_ru": "Шаньтоу",
+   "ru": "Владивосток",
+   "mode": "море",
+   "transit_days": 7,
+   "n": 7,
    "freq_per_week": 1.0
   },
   {
@@ -89,19 +99,9 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 8,
-   "n": 6,
-   "freq_per_week": 1.1
-  },
-  {
-   "line": "Лист1",
-   "cn": "SHANTOU",
-   "cn_ru": "Шаньтоу",
-   "ru": "Владивосток",
-   "mode": "море",
-   "transit_days": 8,
-   "n": 6,
-   "freq_per_week": 1.1
+   "n": 7,
+   "freq_per_week": 1.0
   }
  ],
- "checked_at": "2026-11-27T05:40:24.002550+00:00"
+ "checked_at": "2026-11-30T16:17:54.406531+00:00"
 }
