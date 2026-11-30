@@ -81,8 +81,16 @@ input:focus{outline:none;border-color:var(--acc)}
 
 <script>
 const API='https://app.daldobro.ru';
+const DD_LOGIN_REAUTH = new URLSearchParams(location.search).get('reauth') === 'telegram';
+if(DD_LOGIN_REAUTH){document.querySelector('h1').textContent='Подтвердите вход в аккаунт';document.querySelector('.sub').textContent='Для привязки или отключения Telegram подтвердите вход по почте, через Яндекс или Mail. После этого вы вернётесь к поставкам.';}
 // A fixed internal return path survives both email and apex/www OAuth navigation.
 const DD_LOGIN_COOKIE_SCOPE = ['daldobro.ru','www.daldobro.ru'].includes(location.hostname) ? '; Domain=.daldobro.ru' : '';
+function clearLoginReturn(){
+  try{for(const name of ['dd_after_login','dd_after_login_v2']){
+    document.cookie=name+'=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+    if(DD_LOGIN_COOKIE_SCOPE)document.cookie=name+'=; Max-Age=0; Path=/; SameSite=Lax; Secure'+DD_LOGIN_COOKIE_SCOPE;
+  }}catch(_){}
+}
 const DD_LOGIN_NEXT = (() => {
   const destinations = new Map([
     ['/documents.html','documents'],
@@ -96,10 +104,17 @@ const DD_LOGIN_NEXT = (() => {
   const payment=requested&&requested.match(new RegExp('^/(preview-v2/)?payment-status[.]html[?]order=(ord_[a-f0-9]{32})$'));
   if(payment)destinations.set(requested,(payment[1]?'payment-preview:':'payment:')+payment[2]);
   let remembered='';
-  try { remembered=document.cookie.split(';').map(p=>p.trim()).find(p=>p.startsWith('dd_after_login='))?.slice('dd_after_login='.length)||''; } catch (_) {}
+  try {
+    const parts=document.cookie.split(';').map(p=>p.trim());
+    const values=name=>[...new Set(parts.filter(p=>p.startsWith(name+'=')).map(p=>p.slice(name.length+1)))];
+    const current=values('dd_after_login_v2'),legacy=values('dd_after_login');
+    if(current.length===1)remembered=current[0];
+    else if(!current.length&&legacy.length===1)remembered=legacy[0];
+  } catch (_) {}
   if(params.has('next')){
+    clearLoginReturn();
     if(!destinations.has(requested))return '';
-    try { document.cookie='dd_after_login='+destinations.get(requested)+'; Max-Age=900; Path=/; SameSite=Lax; Secure'+DD_LOGIN_COOKIE_SCOPE; } catch (_) {}
+    try { document.cookie='dd_after_login_v2='+destinations.get(requested)+'; Max-Age=900; Path=/; SameSite=Lax; Secure'+DD_LOGIN_COOKIE_SCOPE; } catch (_) {}
     return requested;
   }
   for(const [path,marker] of destinations)if(marker===remembered)return path;
@@ -137,7 +152,7 @@ async function saveAndShow(tok,interactive){
   localStorage.setItem('dd_token',tok);
   if(interactive&&window.ddTrack)ddTrack('login');
   if(DD_LOGIN_NEXT){
-    try{document.cookie='dd_after_login=; Max-Age=0; Path=/; SameSite=Lax; Secure'+DD_LOGIN_COOKIE_SCOPE;}catch(_){}
+    clearLoginReturn();
     location.replace(DD_LOGIN_NEXT);return;
   }
   document.getElementById('formView').style.display='none';
@@ -186,7 +201,7 @@ document.getElementById('emailCode').addEventListener('keydown',e=>{if(e.key==='
 // Токен OAuth находится во фрагменте, удаляем его из истории сразу после чтения.
 (async function(){
   const h=window.ddConsumeOAuthFragment?.()||{token:'',error:''};
-  const token=h.token||localStorage.getItem('dd_token');
+  const token=h.token||(DD_LOGIN_REAUTH?'':localStorage.getItem('dd_token'));
   try{
     if(h.error)throw new Error('Не удалось войти через провайдера. Попробуйте подтверждение почты.');
     if(token)await saveAndShow(token,!!h.token);
