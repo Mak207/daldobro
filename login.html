@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script src="oauth-handoff.js"></script><link rel="stylesheet" href="frontend-shell.css"><script src="analytics-consent.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Вход — ДалДобро</title>
 <meta name="robots" content="noindex">
@@ -37,7 +38,7 @@ input:focus{outline:none;border-color:var(--acc)}
 .err{color:#ff6a5a;font-size:13.5px;margin-top:10px;text-align:center}
 .foot{text-align:center;color:var(--mut);font-size:12px;padding:18px}
 .foot a{color:#a9c2ff}
-</style><script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(110327454,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/110327454" style="position:absolute;left:-9999px" alt=""/></div></noscript></head>
+</style></head>
 <body>
 <div class="bg"></div>
 <div class="box">
@@ -52,9 +53,9 @@ input:focus{outline:none;border-color:var(--acc)}
         <a class="oauth o-mail" id="btnMail" href="#">Войти через Mail</a>
         <div class="sep">или по e-mail</div>
       </div>
-      <label>E-mail</label>
+      <label for="email">E-mail</label>
       <input id="email" type="email" placeholder="you@company.ru" autocomplete="email">
-      <label>Название компании <span style="color:#6b7a9c">(необязательно)</span></label>
+      <label for="company">Название компании <span style="color:#6b7a9c">(необязательно)</span></label>
       <input id="company" placeholder="ООО «Ромашка Импорт»">
       <button class="btn" id="go" onclick="emailAuth()">Получить код на почту →</button>
       <div id="codeBox" hidden>
@@ -63,7 +64,7 @@ input:focus{outline:none;border-color:var(--acc)}
         <button class="btn" id="verifyCode" onclick="verifyEmail()">Подтвердить и войти →</button>
         <div class="note" id="codeNote" role="status"></div>
       </div>
-      <div class="err" id="err"></div>
+      <div class="err" id="err" role="alert"></div>
       <div class="note">Продолжая, вы соглашаетесь с <a href="/oferta.html">офертой</a>. Мы не публикуем ваши данные.</div>
     </div>
   </div>
@@ -83,16 +84,31 @@ const API='https://app.daldobro.ru';
 // A fixed internal return path survives both email and apex/www OAuth navigation.
 const DD_LOGIN_COOKIE_SCOPE = ['daldobro.ru','www.daldobro.ru'].includes(location.hostname) ? '; Domain=.daldobro.ru' : '';
 const DD_LOGIN_NEXT = (() => {
-  const requested = new URLSearchParams(location.search).get('next') === '/documents.html';
-  let remembered = false;
-  try { remembered = document.cookie.split(';').some(part => part.trim() === 'dd_after_login=documents'); } catch (_) {}
-  if (requested) {
-    try { document.cookie = 'dd_after_login=documents; Max-Age=900; Path=/; SameSite=Lax; Secure' + DD_LOGIN_COOKIE_SCOPE; } catch (_) {}
+  const destinations = new Map([
+    ['/documents.html','documents'],
+    ['/#saved','supplies'],
+    ['/preview-v2/#saved','supplies-preview'],
+    ['/miniapp.html#saved','supplies-mini'],
+    ['/preview-v2/miniapp.html#saved','supplies-mini-preview']
+  ]);
+  const params=new URLSearchParams(location.search);
+  const requested=params.get('next');
+  const payment=requested&&requested.match(new RegExp('^/(preview-v2/)?payment-status[.]html[?]order=(ord_[a-f0-9]{32})$'));
+  if(payment)destinations.set(requested,(payment[1]?'payment-preview:':'payment:')+payment[2]);
+  let remembered='';
+  try { remembered=document.cookie.split(';').map(p=>p.trim()).find(p=>p.startsWith('dd_after_login='))?.slice('dd_after_login='.length)||''; } catch (_) {}
+  if(params.has('next')){
+    if(!destinations.has(requested))return '';
+    try { document.cookie='dd_after_login='+destinations.get(requested)+'; Max-Age=900; Path=/; SameSite=Lax; Secure'+DD_LOGIN_COOKIE_SCOPE; } catch (_) {}
+    return requested;
   }
-  return requested || remembered ? '/documents.html' : '';
+  for(const [path,marker] of destinations)if(marker===remembered)return path;
+  const restore=remembered.match(/^(payment|payment-preview):(ord_[a-f0-9]{32})$/);
+  if(restore)return (restore[1]==='payment-preview'?'/preview-v2/':'/')+'payment-status.html?order='+restore[2];
+  return '';
 })();
 
-(function(){try{var aid=localStorage.dd_aid;if(!aid){aid='a'+Math.abs(Date.now()^(performance.now()*1e6|0)).toString(36)+Math.floor(1e6*Math.random()).toString(36);localStorage.dd_aid=aid;}var sid=sessionStorage.dd_sid;if(!sid){sid='s'+Date.now().toString(36);sessionStorage.dd_sid=sid;}var qp=new URLSearchParams(location.search);var utm=qp.get('utm_source')||qp.get('utm')||'';var ref='';try{var rh=document.referrer?new URL(document.referrer).hostname:'';if(rh&&rh.indexOf('daldobro')<0)ref=rh;}catch(e){}var dev=matchMedia('(max-width:820px)').matches?'mobile':'desktop';window._ddQ=[];window.ddTrack=function(t,x){try{window._ddQ.push({t:t,a:aid,s:sid,p:location.pathname,d:dev,r:ref,u:utm,c:(x&&x.c)||'',q:(x&&x.q)||'',x:(x&&x.x)||undefined});if(window._ddQ.length>=8)ddFlush();}catch(e){}};window.ddFlush=function(){if(!window._ddQ.length)return;var b=JSON.stringify(window._ddQ);window._ddQ=[];try{navigator.sendBeacon?navigator.sendBeacon('https://app.daldobro.ru/ev',new Blob([b],{type:'text/plain'})):fetch('https://app.daldobro.ru/ev',{method:'POST',headers:{'Content-Type':'text/plain'},body:b,keepalive:true});}catch(e){}};setInterval(ddFlush,4000);addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')ddFlush();});addEventListener('pagehide',ddFlush);}catch(e){window.ddTrack=function(){};window.ddFlush=function(){};}})();
+
 document.getElementById('btnYa').href=API+'/auth/start/yandex';
 document.getElementById('btnMail').href=API+'/auth/start/mailru';
 // провайдеры: если ключей нет — прячем
@@ -113,9 +129,11 @@ async function authJSON(path, options={}){
     return body;
   }finally{clearTimeout(timeout);}
 }
+function clearWalletHandoff(){try{for(const key of Object.keys(sessionStorage))if(key.startsWith('dd_wallet_request_v1:')||key==='dd_wallet_request_owner')sessionStorage.removeItem(key);}catch{}}
 async function saveAndShow(tok,interactive){
   const m=await authJSON('/auth/me',{headers:{Authorization:'Bearer '+tok}});
-  if(!m.auth){localStorage.removeItem('dd_token');throw new Error('Для безопасности войдите в аккаунт заново.');}
+  if(!m.auth){clearWalletHandoff();localStorage.removeItem('dd_token');throw new Error('Для безопасности войдите в аккаунт заново.');}
+  if(localStorage.getItem('dd_token')!==tok)clearWalletHandoff();
   localStorage.setItem('dd_token',tok);
   if(interactive&&window.ddTrack)ddTrack('login');
   if(DD_LOGIN_NEXT){
@@ -167,13 +185,12 @@ async function verifyEmail(){
 document.getElementById('emailCode').addEventListener('keydown',e=>{if(e.key==='Enter')verifyEmail();});
 // Токен OAuth находится во фрагменте, удаляем его из истории сразу после чтения.
 (async function(){
-  const h=new URLSearchParams(location.hash.slice(1));
-  const token=h.get('t')||localStorage.getItem('dd_token');
-  if(h.get('t')||h.get('err'))history.replaceState(null,'',location.pathname+location.search);
+  const h=window.ddConsumeOAuthFragment?.()||{token:'',error:''};
+  const token=h.token||localStorage.getItem('dd_token');
   try{
-    if(h.get('err'))throw new Error('Не удалось войти через провайдера. Попробуйте подтверждение почты.');
-    if(token)await saveAndShow(token,!!h.get('t'));
+    if(h.error)throw new Error('Не удалось войти через провайдера. Попробуйте подтверждение почты.');
+    if(token)await saveAndShow(token,!!h.token);
   }catch(e){document.getElementById('err').textContent=e.message;}
 })();
 </script>
-<!--dd-analytics-patch--><div id="ddCk" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#1f2937;color:#e5e7eb;padding:12px 16px;border-radius:10px;font:14px/1.45 system-ui,Arial;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:720px;margin:0 auto">Мы используем cookie и Яндекс.Метрику для аналитики. Оставаясь на сайте, вы соглашаетесь с <a href="/oferta.html" style="color:#93c5fd">условиями</a>.<button onclick="try{localStorage.dd_cookie_ok='1'}catch(e){};document.getElementById('ddCk').style.display='none'" style="margin-left:12px;background:#2563eb;color:#fff;border:0;padding:7px 16px;border-radius:8px;cursor:pointer">Принять</button></div><script>/*dd-patch*/(function(){try{var b=document.getElementById("ddCk");if(b&&!localStorage.dd_cookie_ok)b.style.display="block";}catch(e){}try{var _o=window.ddTrack;if(typeof _o==="function"&&!_o._ym){var w=function(t,x){try{if(window.ym)ym(110327454,"reachGoal",t,(x&&x.c)?{plan:x.c}:undefined);}catch(e){}return _o.apply(this,arguments);};w._ym=1;window.ddTrack=w;}}catch(e){}})();</script></body></html>
+</body></html>

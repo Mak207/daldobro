@@ -23,84 +23,30 @@ input:focus{outline:none;border-color:var(--acc)}
 .foot{margin-top:12px;text-align:center;font-size:12px}
 .foot a{color:#8fb4ff;text-decoration:none;font-weight:700}
 .err{color:#ff6a5a;font-size:12.5px;margin-top:8px;min-height:1px}
+input,button,summary{min-height:44px}button:disabled{opacity:.6}summary{display:flex;align-items:center;cursor:pointer}.note{font-size:12px;line-height:1.5;color:var(--mut)}.row{gap:12px}.row>*{min-width:0;overflow-wrap:anywhere}.row b{text-align:right}.tot{font-size:16px;align-items:baseline}.tot span{flex:1}.tot b{flex:0 0 auto;white-space:nowrap}*:focus-visible{outline:3px solid #9cbcff;outline-offset:3px}
 </style></head>
 <body><div class="w">
 <div class="h"><img src="https://daldobro.ru/logo.png" alt="">Калькулятор растаможки из Китая · <b>ДалДобро</b></div>
-<label>Наименование товара</label>
-<input id="t" placeholder="например: холодильник бытовой" onkeydown="if(event.key==='Enter')calc()">
+<label for="t">Наименование товара</label>
+<input id="t" maxlength="400" placeholder="например: холодильник бытовой" onkeydown="if(event.key==='Enter')calc()">
 <div style="display:flex;gap:8px">
-  <div style="flex:1"><label>Стоимость товара, ₽</label><input id="g" type="number" placeholder="45 000"></div>
-  <div style="flex:1"><label>Доставка, ₽</label><input id="f" type="number" placeholder="8 000"></div>
+  <div style="flex:1"><label for="g">Стоимость товара, ₽</label><input id="g" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="Стоимость партии"></div>
+  <div style="flex:1"><label for="f">Доставка, ₽</label><input id="f" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Если известна"></div>
 </div>
-<button class="btn" onclick="calc()">Рассчитать →</button>
-<div class="err" id="e"></div>
-<div class="res" id="r">
+<details><summary>Страхование и уточнения</summary>
+<label for="i">Страхование, ₽</label><input id="i" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Если известно">
+<label for="q">Количество для специфической пошлины</label><input id="q" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="По необходимости">
+<label for="code">Выбранный код ТН ВЭД (необязательно)</label><input id="code" inputmode="numeric" maxlength="10" placeholder="10 цифр">
+</details><p class="note">Если доставка или страхование неизвестны, уточните их в полном калькуляторе. Ноль указывайте только при отсутствии расхода. НДС для предварительного расчёта — 22%; льготы и применимость ставок проверьте отдельно.</p>
+<button class="btn" id="embed-submit" type="button" onclick="calc()">Рассчитать →</button>
+<div class="err" id="e" role="alert"></div>
+<div class="res" id="r" aria-live="polite">
   <div class="row"><span>Код ТН ВЭД</span><b class="code" id="cd"></b></div>
   <div class="row"><span id="dl">Пошлина</span><b id="du"></b></div>
   <div class="row"><span id="vl">НДС</span><b id="va"></b></div>
-  <div class="row tot"><span>Итого себестоимость</span><b id="to"></b></div>
+  <div class="row tot"><span id="total-label">Предварительная себестоимость</span><b id="to"></b></div>
 </div>
+<p class="note" id="estimate-note"></p>
 <div class="foot"><a id="full" href="https://daldobro.ru/" target="_blank" rel="noopener">Полный расчёт с маршрутами и ставками на ДалДобро →</a></div>
 </div>
-<script>
-var API='https://api.201-51-30-177.sslip.io';
-var EV='https://app.daldobro.ru';
-function f(n){return new Intl.NumberFormat('ru-RU').format(Math.round(n))+' ₽';}
-function acquisitionContext(){
-  var ctx={a:'embed',s:'embed',p:'/embed',d:/Mobi/i.test(navigator.userAgent)?'mobile':'desktop',r:'',u:''};
-  try{
-    if(window.parent&&window.parent!==window){
-      ctx.a=window.parent.localStorage.dd_aid||ctx.a;
-      ctx.s=window.parent.sessionStorage.dd_sid||ctx.s;
-      ctx.p=window.parent.location.pathname||ctx.p;
-      var qp=new URLSearchParams(window.parent.location.search||'');
-      ctx.u=qp.get('utm_source')||qp.get('utm')||'';
-      try{
-        var rh=window.parent.document.referrer?new URL(window.parent.document.referrer).hostname:'';
-        if(rh&&rh.indexOf('daldobro')<0)ctx.r=rh;
-      }catch(_){}
-    }
-  }catch(_){}
-  return ctx;
-}
-function track(t,x){
-  try{
-    var c=acquisitionContext(),extra=x||{};
-    var row={t:t,a:c.a,s:c.s,p:c.p,d:c.d,r:c.r,u:c.u,c:extra.c||'',q:extra.q||''};
-    var body=JSON.stringify([row]);
-    if(navigator.sendBeacon){
-      navigator.sendBeacon(EV+'/ev',new Blob([body],{type:'text/plain'}));
-    }else{
-      fetch(EV+'/ev',{method:'POST',headers:{'Content-Type':'text/plain'},body:body,keepalive:true});
-    }
-  }catch(_){}
-}
-async function calc(){
-  var t=document.getElementById('t').value.trim(),g=document.getElementById('g').value||0,fr=document.getElementById('f').value||0,e=document.getElementById('e');
-  e.textContent='';
-  if(t.length<2){e.textContent='Введите наименование товара.';return;}
-  try{
-    var d=await(await fetch(API+'/quote?term='+encodeURIComponent(t)+'&goods='+g+'&freight='+fr+'&qty=1')).json();
-    if(d.error){e.textContent=d.error;return;}
-    var c=d.calc||{};
-    document.getElementById('cd').textContent=(d.code||'').replace(/(\d{4})(\d{2})(\d{4})/,'$1 $2 $3');
-    document.getElementById('dl').textContent='Пошлина'+(c.duty_note?' ('+c.duty_note.replace(' (ЕТТ)','')+')':'');
-    document.getElementById('full').href='https://daldobro.ru/?term='+encodeURIComponent(t)+'&goods='+g;
-    if(c.duty!=null){
-      document.getElementById('du').textContent=f(c.duty);
-      document.getElementById('vl').textContent='НДС '+c.vat_rate+'%';
-      document.getElementById('va').textContent=f(c.vat);
-      document.getElementById('to').textContent=f(c.total);
-    }else{
-      document.getElementById('du').textContent='нужно кол-во';
-      document.getElementById('vl').textContent='НДС '+c.vat_rate+'%';document.getElementById('va').textContent='—';
-      document.getElementById('to').innerHTML='<a href="https://daldobro.ru/?term='+encodeURIComponent(t)+'" target="_blank" style="color:#8fb4ff">указать на сайте →</a>';
-    }
-    document.getElementById('r').classList.add('show');
-    track('calc',{c:d.code||'',q:(d.term||t||'').slice(0,60)});
-  }catch(err){e.textContent='Сервис временно недоступен.';}
-}
-// префилл товара из ?term= (для встраивания на товарные страницы) + автосчёт
-(function(){try{var q=new URLSearchParams(location.search);var tm=q.get('term');if(tm){document.getElementById('t').value=tm;if(q.get('goods'))document.getElementById('g').value=q.get('goods');setTimeout(calc,300);}}catch(e){}})();
-track('visit');
-</script></body></html>
+<script src="embed-v10.js"></script></body></html>

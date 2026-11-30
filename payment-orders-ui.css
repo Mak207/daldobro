@@ -1,0 +1,9 @@
+.dd-orders{margin-block:1.5rem;padding:clamp(1rem,3vw,1.5rem);border:1px solid var(--line,#ccd5e2);border-radius:14px;background:var(--paper,#fff);color:var(--ink,#14213d)}
+.dd-orders h2{font-size:1.35rem;margin:0 0 .5rem}.dd-orders-intro,.dd-orders-note{line-height:1.55;color:inherit;opacity:.8}
+.dd-orders button,.dd-orders a{font:inherit}.dd-orders button{min-height:44px;padding:.65rem 1rem;border:1px solid #6f7f99;border-radius:8px;background:var(--bg,#f3f6fb);color:inherit;cursor:pointer;max-width:100%;white-space:normal}
+.dd-orders button:disabled{opacity:.55;cursor:wait}.dd-orders button:focus-visible,.dd-orders a:focus-visible{outline:3px solid var(--accent,#477ddd);outline-offset:3px}
+.dd-orders-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem;margin-top:1rem}
+.dd-orders-card{min-width:0;border:1px solid var(--line,#ccd5e2);border-radius:10px;padding:1rem;overflow-wrap:anywhere}.dd-orders-card h3{font-size:1.05rem;margin:0 0 .5rem;line-height:1.4}.dd-orders-amount{font-size:1.25rem;font-weight:700;margin:.5rem 0}
+.dd-orders-card dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem .75rem;line-height:1.4}.dd-orders-card dt{font-weight:600}.dd-orders-card dd{margin:0;min-width:0}
+.dd-orders-status{min-height:1.5em;line-height:1.5}.dd-orders-note{font-size:.9em}.dd-orders [hidden]{display:none!important}
+@media(max-width:360px){.dd-orders-card dl{grid-template-columns:1fr;gap:.25rem}.dd-orders-card dd{margin-bottom:.45rem}}
