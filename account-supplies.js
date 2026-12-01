@@ -78,7 +78,7 @@ function mount({root,getSnapshot,restoreSnapshot,getFormIdentity,clearAccountFor
  const saveButton=btn('Сохранить текущую поставку в аккаунте',()=>save(),'primary');
  const newButton=btn('Создать отдельную поставку из формы',()=>startNew());
  function startNew(){if(busy||pending||pendingImport){say('Завершите предыдущую операцию сохранения.');return false}active=null;linkRequiresChoice=false;selection.value='';current.textContent='Новая поставка из текущей формы';details.replaceChildren();details.hidden=true;say('Следующее сохранение создаст отдельную запись.');return true}
- controls.append(current,a('К параметрам расчёта →','#calc'),el('p','Сделка в действующем кабинете','small'),selection,saveButton,newButton,a('Управлять документами →','https://daldobro.ru/documents.html'));
+ controls.append(current,a('К параметрам расчёта →','#calc'),el('p','Сделка в действующем кабинете','small'),selection,saveButton,newButton,a('Управлять документами →','/documents.html'));
  controls.hidden=true;details.hidden=true;
  const preview=/^\/preview-v2\/(?:index\.html|miniapp\.html)?$/.test(global.location.pathname);
  const mini=global.location.pathname.endsWith('/miniapp.html');
@@ -152,7 +152,7 @@ function mount({root,getSnapshot,restoreSnapshot,getFormIdentity,clearAccountFor
   const box=el('details',null,'server-history inbox-panel'),out=el('div'),status=el('p','','cabinet-status');
   const reload=btn('Открыть настройки и уведомления',()=>perform('get'),'secondary');
   status.setAttribute('role','status');
-  box.append(el('summary','Уведомления по поставке'),el('p','Только внутри личного кабинета, по явной подписке. Первое наблюдение — база сравнения, а не повод для уведомления.','small'),reload,status,out);
+  box.append(el('summary','Уведомления по поставке'),el('p','По вашей подписке изменения сохраняются в кабинете. Письма включаются отдельно ниже. Первое наблюдение — база сравнения, а не уведомление.','small'),reload,status,out);
   const emailRoot=el('div');box.append(emailRoot);
   const emailPanel=global.DalDobroSupplyEmail?.mount({root:emailRoot,supply:h,stillCurrent:()=>current()});
   let data=null;
@@ -163,7 +163,15 @@ function mount({root,getSnapshot,restoreSnapshot,getFormIdentity,clearAccountFor
   function render(r){
    if(!matching(r)||!r.subscription||!Array.isArray(r.notifications))throw err('version_conflict',409);
    data=r;out.replaceChildren();const s=r.subscription;emailPanel?.setSubscription(s);
-   out.append(el('p',s.enabled?'Подписка включена':'Подписка выключена'),el('p','Автоматический запуск проверок на хостинге ещё не настроен. Здесь можно проверить наступивший срок вручную.','small'));
+   out.append(el('p',s.enabled?'Подписка включена':'Подписка выключена'));
+   const automation=r.automation;
+   const installed=r.automatic_worker_installed===true&&automation?.installed===true;
+   const automationText=installed&&automation.healthy===true
+    ?'Автоматические проверки подключены. Они выполняются по вашему расписанию при включённой подписке и активном доступе.'
+    :installed?'Автоматические проверки подключены, но их своевременное выполнение сейчас не подтверждено. Можно проверить наступивший срок вручную.'
+    :'Автоматические проверки пока не подключены. Здесь можно проверить наступивший срок вручную.';
+   out.append(el('p',automationText,'small'));
+   if(installed&&automation.sources_degraded===true)out.append(el('p','Часть источников сейчас недоступна или требует обновления. Отсутствие нового уведомления не подтверждает, что изменений нет.','small'));
    if(s.last_checked)out.append(el('p','Последняя проверка: '+new Date(s.last_checked).toLocaleString('ru-RU'),'small'));
    if(s.next_check)out.append(el('p','Следующая проверка допустима после '+new Date(s.next_check).toLocaleString('ru-RU'),'small'));
    if(!h.lifecycle.archived){
@@ -203,7 +211,7 @@ function mount({root,getSnapshot,restoreSnapshot,getFormIdentity,clearAccountFor
     if(action==='read'){result=await api.readNotices(h.id,payload);notice='Отметки о прочтении сохранены.'}
     if(action==='check'){
      const x=await api.checkNotices(h.id,payload);if(g!==generation||!current())return;
-     notice=x.status==='not_due'?'Срок следующей проверки ещё не наступил.':x.status==='baseline_reset'?'Изменилась редакция поставки. Сохранена новая база сравнения.':x.status==='disabled'?'Подписка отключена.':'Проверка завершена. Новых уведомлений: '+x.created+'.';
+     notice=x.status==='not_due'?'Срок следующей проверки ещё не наступил.':x.status==='baseline_reset'?'Изменилась редакция поставки. Сохранена новая база сравнения.':x.status==='disabled'?'Подписка отключена.':x.status==='access_paused'?'Проверка приостановлена: нет активного оплаченного доступа. Подписка сохранена.':'Проверка завершена. Новых уведомлений: '+x.created+'.';
      result=await api.notifications(h.id)
     }
     if(g!==generation||!current())return;
@@ -211,6 +219,7 @@ function mount({root,getSnapshot,restoreSnapshot,getFormIdentity,clearAccountFor
    }catch(e){if(g===generation&&current()){status.textContent=e.message;handle(e)}}
    finally{if(g===generation){disable(false);reload.disabled=false;locks.forEach(x=>x.disabled=false)}}
   }
+  box.addEventListener('toggle',()=>{if(box.open&&!data)perform('get')});
   return box
  }
  function monitorPanel(h){

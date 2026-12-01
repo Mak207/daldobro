@@ -8,7 +8,7 @@ const routes=new Set(['home','calc','company','market','routes','laws','guide','
 const allowedTypes=new Set(['visit','calc','login','print','route_view']);
 const utmKeys=['utm_source','utm_medium','utm_campaign','utm_content'];
 let enabled=false,started=false,choice=null,queue=[],interval=null,aid='',sid='',utm='',metricReady=false,metricScript=null;
-let section=null,settingsStatus=null;const controllers=new Set();
+let section=null,settingsStatus=null,metricGoals=[],metricAttempts=0;const controllers=new Set();
 const el=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e;};
 function readChoice(){try{const v=localStorage.getItem(KEY);return v==='1'?'1':v==='0'?'0':null;}catch{return choice;}}
 function cleanUtm(values){
@@ -44,21 +44,32 @@ function identifier(storage,key,prefix){
 }
 function metric(method,...args){if(enabled&&metricReady&&typeof global.ym==='function')try{global.ym(COUNTER,method,...args);}catch{}}
 function hit(){metric('hit',location.origin+pagePath(),{title:'ДалДобро',referer:originRef()});}
-function loadMetric(){
+function goal(name,params){
  if(!enabled||qaMode())return;
+ if(metricReady){metric('reachGoal',name,params);return;}
+ // Only allowlisted goal names and the validated commodity code enter this queue.
+ metricGoals.push([name,params]);if(metricGoals.length>32)metricGoals.shift();
+}
+function loadMetric(){
+ if(!enabled||metricReady||qaMode())return;
  if(!global.ym){const stub=function(){(stub.a=stub.a||[]).push(arguments);};stub.l=Date.now();global.ym=stub;}
  function ready(){
   if(!enabled)return;metricReady=true;
   metric('init',{defer:true,webvisor:false,clickmap:false,trackLinks:false,trackHash:false,accurateTrackBounce:false,childIframe:false,ecommerce:false,sendTitle:false});
   hit();
+  for(const [name,params] of metricGoals.splice(0,32))metric('reachGoal',name,params);
  }
  if(metricScript?.dataset.loaded==='1'){ready();return;}
- if(metricScript)return;
- metricScript=document.createElement('script');metricScript.src='https://mc.yandex.ru/metrika/tag.js';metricScript.async=true;
- metricScript.referrerPolicy='no-referrer';
- metricScript.onload=()=>{metricScript.dataset.loaded='1';ready();};
- metricScript.onerror=()=>{metricReady=false;};
- document.head.append(metricScript);
+ if(metricScript||metricAttempts>=2)return;
+ metricAttempts++;
+ const script=document.createElement('script');metricScript=script;
+ script.src='https://mc.yandex.ru/metrika/tag.js';script.async=true;script.referrerPolicy='no-referrer';
+ script.onload=()=>{if(metricScript!==script)return;script.dataset.loaded='1';ready();};
+ script.onerror=()=>{
+  if(metricScript!==script)return;
+  metricReady=false;script.onload=null;script.onerror=null;script.remove();metricScript=null;
+ };
+ document.head.append(script);
 }
 function track(type,extra={}){
  if(!enabled||!allowedTypes.has(type))return false;
@@ -66,7 +77,7 @@ function track(type,extra={}){
  if(type==='calc'&&!code)return false;
  const ref=originRef();queue.push({t:type,a:aid,s:sid,p:pagePath(),d:qaMode()?'qa':matchMedia('(max-width:820px)').matches?'mobile':'desktop',r:ref?new URL(ref).hostname:'',u:utm,c:code,q:''});
  if(queue.length>32)queue.shift();
- if(type==='calc'||type==='login'||type==='print')metric('reachGoal',type,code?{code}:{});
+ if(type==='calc'||type==='login'||type==='print')goal(type,code?{code}:{});
  flush();return true;
 }
 function flush(){
@@ -76,10 +87,11 @@ function flush(){
  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:data,credentials:'omit',redirect:'error',cache:'no-store',keepalive:true,signal:controller.signal}).catch(()=>{}).finally(()=>controllers.delete(controller));
 }
 function stop(){
- const was=enabled;enabled=false;queue=[];clearInterval(interval);interval=null;
+ const was=enabled;enabled=false;queue=[];metricGoals=[];metricAttempts=0;clearInterval(interval);interval=null;
  controllers.forEach(c=>c.abort());controllers.clear();
  if(was&&metricReady&&typeof global.ym==='function')try{global.ym(COUNTER,'destruct');}catch{}
  metricReady=false;
+ if(metricScript&&metricScript.dataset.loaded!=='1'){metricScript.onload=null;metricScript.onerror=null;metricScript.remove();metricScript=null;}
  if(global.ym?.a)global.ym.a=[];
  for(const [storage,key] of [[storageObject('localStorage'),'dd_aid'],[storageObject('sessionStorage'),'dd_sid'],[storageObject('sessionStorage'),'dd_acq_utm_scope_v1']])try{storage.removeItem(key);}catch{}
  aid='';sid='';utm='';
@@ -89,13 +101,16 @@ function applyChoice(value){
  if(value==='1'){
   if(!enabled){
    cleanAddress();enabled=true;aid=identifier(storageObject('localStorage'),'dd_aid','a');sid=identifier(storageObject('sessionStorage'),'dd_sid','s');utm=readUtm();
-   interval=setInterval(flush,4000);loadMetric();track('visit');
+   metricAttempts=0;interval=setInterval(flush,4000);loadMetric();track('visit');
   }
  }else stop();
- if(settingsStatus)settingsStatus.textContent=value==='1'?'Аналитика включена.':value==='0'?'Аналитика выключена.':'Аналитика включится только после вашего согласия.';
+ if(settingsStatus)settingsStatus.textContent=value==='1'?'Согласие на аналитику сохранено.':value==='0'?'Аналитика выключена.':'Аналитика включится только после вашего согласия.';
 }
 function choose(value){
- try{localStorage.setItem(KEY,value);}catch{}applyChoice(value);if(section)section.hidden=true;
+ const retry=value==='1'&&enabled&&!metricReady&&!metricScript;
+ try{localStorage.setItem(KEY,value);}catch{}applyChoice(value);
+ if(retry){metricAttempts=0;loadMetric();}
+ if(section)section.hidden=true;
 }
 function ui(){
  section=el('section');section.className='analytics-consent';section.setAttribute('aria-label','Выбор аналитики');
@@ -128,6 +143,8 @@ function boot(){
 global.ddTrack=track;global.ddFlush=flush;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 global.addEventListener('hashchange',()=>{if(enabled)hit();});
+// At most one automatic retry after a load error, and only while consent remains active.
+global.addEventListener('online',()=>{if(enabled&&!metricReady&&!metricScript)loadMetric();});
 global.addEventListener('pagehide',flush);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();});
 })(window);
