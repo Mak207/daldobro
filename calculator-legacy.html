@@ -348,7 +348,7 @@ html[data-az-zoom]:not([data-az-zoom="100"]) :is(main,.page,.screen,.view,.conte
 .az-panel[hidden]{display:none!important}.az-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.az-head b{display:block;font-size:16px;line-height:1.2}.az-head span{display:block;margin-top:4px;font-size:12px;line-height:1.4;opacity:.72}.az-close{flex:0 0 auto;width:44px;height:44px;border:1px solid rgba(127,127,127,.3);border-radius:13px;background:transparent;color:inherit;font-size:22px}.az-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.az-controls button{min-height:56px;border:1px solid rgba(127,127,127,.3);border-radius:15px;background:rgba(127,127,127,.08);color:inherit;font-size:24px;font-weight:650}.az-reset{width:100%;min-height:48px;margin-top:8px;border:0;border-radius:14px;background:rgba(127,127,127,.12);color:inherit;font:inherit;font-weight:700}.az-hint{margin:9px 2px 0;font-size:11px;line-height:1.45;opacity:.7}.az-toast{position:fixed;z-index:2147483001;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);padding:10px 14px;border-radius:999px;background:var(--dd-paper);color:#fff;font:700 12px/1.2 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .16s}.az-toast.show{opacity:1}
 [data-adaptive-zoom-open]{touch-action:manipulation}
 @media(max-width:760px){html,body{max-width:100%;overflow-x:hidden}html[data-az-zoom]:not([data-az-zoom="100"]) body{letter-spacing:.005em}}
-</style><link rel="stylesheet" href="/design-system.css?v=1.4">
+</style><link rel="stylesheet" href="/design-system.css?v=1.4"><link rel="stylesheet" href="/freight-calculator.css?v=1.5"><script src="/freight-calculator.js?v=1.5"></script>
 </head>
 <body><header class="dd-site-header"><div class="dd-site-bar"><a class="dd-wordmark" href="/" aria-label="ДалДобро — главная">ДалДобро<span>Навигатор по импорту</span></a><nav class="dd-site-nav" aria-label="Основная навигация"><a href="/#calc">Рассчитать ввоз</a><a href="/#company">Проверить компанию</a><a href="/#market">Рынок и правила</a><a href="/#guide">Справочник</a></nav><a class="dd-account-link" href="/#saved">Мои поставки</a></div></header>
 <div class="bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="grid-ovl"></div><div class="cursor-glow" id="cg"></div>
@@ -417,20 +417,7 @@ html[data-az-zoom]:not([data-az-zoom="100"]) :is(main,.page,.screen,.view,.conte
     <div class="glass how-card">
       <div class="how-lead">Укажите стоимость доставки из предложения перевозчика для вашей партии.</div>
       <div id="freightHelp" style="font-size:13px;margin-bottom:10px"></div>
-      <div id="freightCalc" style="display:none">
-        <div style="display:grid;grid-template-columns:1fr;gap:8px">
-          <div><label for="frFrom" style="font-size:11px">Откуда (Китай)</label><select id="frFrom" style="width:100%;padding:9px;background:var(--dd-paper);border:1px solid var(--line);border-radius:8px;color:var(--txt);font-size:13px"></select></div>
-          <div><label for="frPort" style="font-size:11px">Порт прибытия в РФ</label><select id="frPort" onchange="onPortChange()" style="width:100%;padding:9px;background:var(--dd-paper);border:1px solid var(--line);border-radius:8px;color:var(--txt);font-size:13px"></select><div id="frPortInfo" style="font-size:11px;color:var(--mut);margin-top:3px"></div></div>
-          <div><label for="frTo" style="font-size:11px">Куда (город РФ)</label><select id="frTo" style="width:100%;padding:9px;background:var(--dd-paper);border:1px solid var(--line);border-radius:8px;color:var(--txt);font-size:13px"></select></div>
-          <div><label for="frCust" style="font-size:11px">Город таможни</label><select id="frCust" style="width:100%;padding:9px;background:var(--dd-paper);border:1px solid var(--line);border-radius:8px;color:var(--txt);font-size:13px"></select></div>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
-          <input id="frWeight" type="number" placeholder="вес, кг" style="flex:1;padding:9px;background:var(--dd-paper);border:1px solid var(--line);border-radius:8px;color:var(--txt);font-size:13px">
-          <button type="button" onclick="applyFreight()" style="padding:9px 16px;border:0;border-radius:8px;font-weight:700;font-size:13px;color:#fff;background:var(--dd-soft);cursor:pointer">Посчитать →</button>
-        </div>
-        <div style="font-size:12px;color:var(--mut);margin-top:8px">Если свежей ставки нет, введите фрахт вручную или запросите текущую ставку у перевозчика.</div>
-        <div id="frOut" style="font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.5"></div>
-      </div>
+      <div id="freightCalc"></div>
       <a href="/routes.html" style="display:inline-block;margin-top:14px;font-size:12.5px;color:var(--dd-ink)">Все маршруты и сроки Китай→РФ →</a>
     </div>
     </div>
@@ -675,7 +662,7 @@ const AUTH_API='https://app.daldobro.ru';
     ddTrack('visit');
   }catch(e){window.ddTrack=function(){};window.ddFlush=function(){};}
 })();
-const f=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n))+' ₽';
+const f=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n)+' ₽';
 // человеческий вид: КАПС из классификатора -> обычный текст
 const human=s=>(s||'').toLowerCase().replace(/\s+/g,' ').trim().replace(/^./,c=>c.toUpperCase());
 const fmtCode=c=>c&&c.length===10?c.slice(0,4)+' '+c.slice(4,6)+' '+c.slice(6):c;
@@ -700,10 +687,11 @@ async function calc(chosen){
   const mySeq=++_calcSeq;
   if(typeof chosen!=='string') chosen=null;   // onclick передаёт event — отсекаем
   if(!chosen&&_chosen) chosen=_chosen;
-  // пустые поля заполняем примером (страх пустого окна: клик по кнопке = живая демонстрация)
+  if(legacyFreight&&!legacyFreight.validate()){document.getElementById('errbox').textContent='Заполните вес, ставку и нужный курс для расчёта доставки.';return;}
+  // Existing product demo defaults; unknown freight is never replaced with an example.
   if(!term.value.trim())term.value='холодильник бытовой';
   if(!(+goods.value))goods.value=45000;
-  if(freight.value==='')freight.value=8000;
+  const freightUnknown=freight.value==='';
   if(insurance.value==='')insurance.value=0;
   const btn=document.getElementById('go'),err=document.getElementById('errbox');
   err.textContent='';btn.disabled=true;btn.textContent='Считаю…';
@@ -733,7 +721,7 @@ async function calc(chosen){
     document.getElementById('cv').textContent=f(c.customs_value);
     // разбивка таможенной стоимости: показываем доставку отдельной графой, если посчитана
     const _fr=+(freight.value||0), _gd=+(goods.value||0), frR=document.getElementById('freightRow'), gdR=document.getElementById('goodsRow');
-    if(_fr>0){document.getElementById('freightCell').textContent=f(_fr);frR.style.display='';gdR.style.display='';document.getElementById('goodsCell').textContent=f(_gd);}
+    if(!freightUnknown){document.getElementById('freightCell').textContent=f(_fr);frR.style.display='';gdR.style.display='';document.getElementById('goodsCell').textContent=f(_gd);}
     else{frR.style.display='none';gdR.style.display='none';}
     document.getElementById('dutyL').textContent='Пошлина'+(c.duty_note&&c.duty!=null?' ('+c.duty_note.replace(' (ЕТТ)','')+')':'');
     const uncertain=!!(d.clarify&&d.clarify.needed)&&!userPick;
@@ -753,7 +741,7 @@ async function calc(chosen){
       document.getElementById('total').textContent='введите кол-во ↑';
     }
     const h=document.getElementById('hint');
-    const hints=[c.vat_hint,c.adp_hint,uncertain?null:c.fee_note].filter(Boolean);if(hints.length){h.style.display='block';h.textContent='⚠ '+hints.join('  ⚠ ');}else h.style.display='none';
+    const hints=[freightUnknown?'Доставка до границы неизвестна и не включена в итог. Таможенные платежи могут измениться.':null,c.vat_hint,c.adp_hint,uncertain?null:c.fee_note].filter(Boolean);if(hints.length){h.style.display='block';h.textContent='⚠ '+hints.join('  ⚠ ');}else h.style.display='none';
     const nAlts=renderAlts(d);
     // честный бейдж: пугаем «проверьте» ТОЛЬКО когда есть что проверить
     if(!userPick&&d.risk_level!=='низкий'){
@@ -890,6 +878,8 @@ function buildText(d){
   const c=d.calc,L=[];
   L.push('Расчёт себестоимости ввоза: '+d.term);
   L.push('Код ТН ВЭД '+fmtCode(d.code)+' — '+human(d.code_name));
+  const freightCalc=legacyFreight.metadata();if(freightCalc)L.push('Доставка по вашему тарифу: '+window.DalDobroFreight.formula(freightCalc));
+  if(freight.value==='')L.push('Доставка неизвестна: итог без доставки, платежи могут измениться.');
   L.push('Таможенная стоимость: '+f(c.customs_value));
   L.push('Пошлина'+(c.duty_note?' ('+c.duty_note.replace(' (ЕТТ)','')+')':'')+': '+(c.duty!=null?f(c.duty):'нужно количество'));
   if(c.fee)L.push('Сбор за оформление: '+f(c.fee));
@@ -898,7 +888,8 @@ function buildText(d){
   return L.join('\n');
 }
 function buildUrl(){
-  const qp=new URLSearchParams({term:term.value,goods:goods.value||0,freight:freight.value||0,insurance:insurance.value||0,vat:vat.value});
+  const qp=new URLSearchParams({term:term.value,goods:goods.value||0,freight:freight.value,insurance:insurance.value||0,vat:vat.value});
+  const freightCalc=legacyFreight.metadata();if(freightCalc)window.DalDobroFreight.appendParams(qp,freightCalc);
   const qv=document.getElementById('qty').value; if(qv)qp.set('qty',qv);
   if(_chosen)qp.set('code',_chosen);
   return 'https://daldobro.ru/?'+qp.toString()+'#calc';
@@ -917,7 +908,8 @@ function printDoc(){
   const c=d.calc,dt=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
   const rows=[['Товар',d.term],['Код ТН ВЭД',fmtCode(d.code)+' — '+human(d.code_name)],
     ['Как определён код',srcInfo(d.code_source).t.replace('✓ ','')],
-    ['Стоимость товара',f(+goods.value||0)],['Фрахт до границы',f(+freight.value||0)],['Страховка',f(+insurance.value||0)]];
+    ['Стоимость товара',f(+goods.value||0)],['Фрахт до границы',freight.value===''?'Не указан — итог без доставки':f(+freight.value)],['Страховка',f(+insurance.value||0)]];
+  const freightCalc=legacyFreight.metadata();if(freightCalc)rows.push(['Доставка по вашему тарифу',window.DalDobroFreight.formula(freightCalc)]);
   const qv=document.getElementById('qty').value; if(qv)rows.push(['Количество',qv]);
   let t='<div class="pd-head"><img src="logo.png"><div><h2>Смета себестоимости ввоза</h2><div class="pd-mut">ДалДобро · daldobro.ru — навигатор по ввозу из Китая · '+dt+'</div></div></div>';
   t+='<table>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table>';
@@ -941,8 +933,10 @@ function saveHist(d){
   if(!d.calc||d.calc.total==null)return;
   try{
     let h=JSON.parse(localStorage.dd_hist||'[]');
-    h=h.filter(x=>!(x.t===d.term&&x.g===goods.value));
-    h.unshift({t:d.term,c:d.code,tot:d.calc.total,g:goods.value,fr:freight.value,ins:insurance.value,v:vat.value,q:document.getElementById('qty').value||'',cc:_chosen||''});
+    const freightCalc=legacyFreight.metadata();
+    h=h.filter(x=>!(x.t===d.term&&x.g===goods.value&&x.fr===freight.value&&JSON.stringify(x.freight_calc||null)===JSON.stringify(freightCalc)));
+
+    h.unshift({...(freightCalc?{freight_calc:freightCalc}:{}),t:d.term,c:d.code,tot:d.calc.total,g:goods.value,fr:freight.value,ins:insurance.value,v:vat.value,q:document.getElementById('qty').value||'',cc:_chosen||''});
     localStorage.dd_hist=JSON.stringify(h.slice(0,6));renderHist();
   }catch(e){}
 }
@@ -959,6 +953,7 @@ function loadHist(i){
     const x=JSON.parse(localStorage.dd_hist||'[]')[i]; if(!x)return;
     document.getElementById('histBox').classList.remove('open');
     term.value=x.t;goods.value=x.g;freight.value=x.fr;insurance.value=x.ins;vat.value=x.v;
+    legacyFreight.restore(x.freight_calc||null);
     document.getElementById('qty').value=x.q;_chosen=x.cc||null;calc();
   }catch(e){}
 }
@@ -1003,17 +998,18 @@ function ddRouteRateEntries(data){
 }
 // END route-rate freshness.
 let _rates=null;
+let legacyFreight=window.DalDobroFreight.mount({root:document.getElementById('freightCalc'),freight:document.getElementById('freight'),onChange:()=>{
+  _calcSeq++;clearTimeout(_lt);window._lastD=null;
+  document.getElementById('go').disabled=false;document.getElementById('go').textContent='Рассчитать себестоимость →';
+  document.getElementById('res').style.display='none';document.getElementById('resEmpty').style.display='flex';
+  document.getElementById('stickyBar').classList.remove('show');
+  document.getElementById('errbox').textContent='Стоимость доставки изменилась. Рассчитайте итог заново.';
+}});
+
 function frUnavailable(reason){
-  document.getElementById('freightCalc').style.display='none';
-  document.getElementById('frOut').textContent='';
-  document.getElementById('freightHelp').textContent=reason||'Для автооценки нужна котировка с подтверждёнными условиями вашей партии и видом перевозки. Введите фрахт вручную.';
+  document.getElementById('freightHelp').textContent=reason||'Рассчитайте доставку по вашему тарифу и весу или укажите готовую сумму. Рыночные наблюдения не подставляются вместо предложения перевозчика.';
 }
-function showFreightBridge(){
-  // This endpoint supplies route aggregates, not a cargo-specific quotation.
-  // A fresh timestamp or an identical pair of cities does not prove compatibility.
-  frUnavailable();
-  return false;
-}
+function showFreightBridge(){frUnavailable();return true;}
 function onPortChange(){frUnavailable();}
 async function freightJSON(path,tok){
   const r=await fetch(AUTH_API+path,{headers:tok?{Authorization:'Bearer '+tok}:{},cache:'no-store'});
@@ -1031,9 +1027,7 @@ async function initFreightBridge(){
   }catch(e){window._intelActive=false;}
 }
 function applyFreight(){
-  // Preserve the user's amount: no transport/port multiplier is evidence.
-  document.getElementById('frOut').textContent='Нет котировки, подтверждённой для условий этой партии. Введите согласованную с перевозчиком стоимость в поле «Фрахт».';
-  return false;
+  return legacyFreight.validate();
 }
 setTimeout(()=>initFreightBridge(),350);
 // ── бесплатная проверка контрагента по реестру ФТС + наши данные ──
@@ -1300,7 +1294,10 @@ fetch('data/indices.json',{cache:'no-store'}).then(r=>{
 (function(){
   const u=new URLSearchParams(location.search);
   if(!u.get('term'))return;
-  term.value=u.get('term');goods.value=u.get('goods')||0;freight.value=u.get('freight')||0;
+  const freightCalc=window.DalDobroFreight.fromParams(u);
+  if(freightCalc){const e=window.DalDobroFreight.evaluate(freightCalc);if(e.state!=='ready'||(u.has('freight')&&Number(u.get('freight'))!==Number(e.total))){document.getElementById('errbox').textContent='Параметры доставки в ссылке не согласованы. Введите вес и тариф самостоятельно.';return;}}
+  term.value=u.get('term');goods.value=u.get('goods')||0;freight.value=u.get('freight')||'';
+  legacyFreight.restore(freightCalc);
   insurance.value=u.get('insurance')||0;if(u.get('vat'))vat.value=u.get('vat');
   if(u.get('qty'))document.getElementById('qty').value=u.get('qty');
   if(u.get('code'))_chosen=u.get('code');

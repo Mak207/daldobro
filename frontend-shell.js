@@ -17,9 +17,11 @@ normalizeLegacyRoute();
   const value=params.get(key)||'';values[key]=value;
   if(value!==''&&(!/^(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/.test(value)||value.length>40||!Number.isFinite(Number(value))||Number(value)<0||(['goods','qty'].includes(key)&&Number(value)<=0)))valid=false;
  }
+ const freightCalc=window.DalDobroFreight.fromParams(params);
+ if(freightCalc){const result=window.DalDobroFreight.evaluate(freightCalc);if(result.state!=='ready'||(values.freight!==''&&Number(values.freight)!==Number(result.total)))valid=false;else values.freight=result.total;}
  const code=params.get('code')||'';
  if(code&&!/^[0-9]{10}$/.test(code))valid=false;
- if(valid){applyForm(values,code||null);const note=document.createElement('p');note.className='small';note.setAttribute('role','status');note.textContent='Параметры подставлены из ссылки. Проверьте их перед расчётом.';document.getElementById('quote-error').insertAdjacentElement('beforebegin',note);}
+ if(valid){applyForm(values,code||null,freightCalc);const note=document.createElement('p');note.className='small';note.setAttribute('role','status');note.textContent='Параметры подставлены из ссылки. Проверьте их перед расчётом.';document.getElementById('quote-error').insertAdjacentElement('beforebegin',note);}
  else document.getElementById('quote-error').textContent='Параметры ссылки не распознаны. Введите товар и суммы самостоятельно.';
  if(['','home','calc'].includes(location.hash.slice(1))){history.replaceState(null,'',location.pathname+location.search+'#calc');showPage();}
 })();

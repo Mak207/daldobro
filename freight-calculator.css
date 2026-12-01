@@ -1,0 +1,14 @@
+.freight-widget{margin:18px 0;color:var(--dd-ink,#19313a);font:inherit}
+.freight-widget label{display:block;margin:10px 0 6px;font-size:14px;font-weight:600;line-height:1.45;color:inherit}
+.freight-widget input,.freight-widget select{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #81959e;border-radius:4px;background:#fff;color:#19313a;font:inherit;font-size:16px;line-height:1.4}
+.freight-widget input:focus-visible,.freight-widget select:focus-visible{outline:2px solid #0e6670;outline-offset:3px}
+.freight-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin-top:8px}
+.freight-fields[hidden],.freight-field[hidden]{display:none}
+.freight-help,.freight-status{grid-column:1/-1;margin:12px 0 0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.freight-help{color:#4d626d;font-weight:400}
+.freight-status:empty{display:none}
+.freight-status{font-weight:600}
+.freight-invalid{color:#a12727}
+.freight-formula{margin:12px 0;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+input[readonly]#freight{background:#eef3f2;color:#19313a}
+@media(max-width:440px){.freight-fields{grid-template-columns:1fr}}

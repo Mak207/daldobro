@@ -20,18 +20,18 @@ function clearForm(){
 }
 const accountPanel=window.DalDobroAccountSupplies.mount({
  root,
- getSnapshot:()=>({input:readForm(),chosen:state.chosen,result:state.last,route:state.route,company:state.company,documents:{...state.documents}}),
+ getSnapshot:()=>({input:readForm(),...freightExtras(),chosen:state.chosen,result:state.last,route:state.route,company:state.company,documents:{...state.documents}}),
  getFormIdentity:()=>state.id,
  restoreSnapshot:s=>{
   state.id=uid();state.serverVersion=0;state.documents={...(s.documents||{})};state.route=s.route||null;state.company=s.company||null;
-  applyForm(s.input,s.chosen);restoreSnapshot(s.result);refreshContext();
+  applyForm(s.input,s.chosen,s.freight_calc||null);restoreSnapshot(s.result);refreshContext();
  },
  clearAccountForm:clearForm
 });
 window.ddAllowLocalSave=()=>!accountPanel.isPrivateForm();
 window.ddServerCopy=x=>{
  const rs=Array.isArray(x.revisions)&&x.revisions.length?x.revisions:[x];
- const backup={schema:'daldobro.supply-backup.v1',revisions:rs.map((r,i)=>({version:i+1,created:r.at||r.updated||x.updated,snapshot:{input:r.input,chosen:r.chosen??null,result:r.result??null,route:r.route??null,company:r.company??null,documents:r.documents||{}}}))};
+ const backup={schema:'daldobro.supply-backup.v1',revisions:rs.map((r,i)=>({version:i+1,created:r.at||r.updated||x.updated,snapshot:{input:r.input,...(r.freight_calc?{freight_calc:r.freight_calc}:{}),chosen:r.chosen??null,result:r.result??null,route:r.route??null,company:r.company??null,documents:r.documents||{}}}))};
  accountPanel.importBackup(backup);
 };
 if(location.hash==='#saved')renderSaved();
