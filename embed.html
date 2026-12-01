@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html data-dd-design="1.4" data-dd-kind="embed" data-dd-page="embed.html" lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Калькулятор растаможки из Китая — ДалДобро</title>
 <meta name="robots" content="noindex">
 <style>
@@ -7,24 +7,25 @@
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--txt);font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:14px}
 .w{max-width:420px;margin:0 auto}
-.h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:10px}
-.h img{width:22px;height:22px}.h b{background:linear-gradient(90deg,#7db0ff,#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h{display:flex;align-items:center;gap:8px;font-weight:650;font-size:15px;margin-bottom:10px}
+.h img{width:22px;height:22px}.h b{background:var(--dd-soft);-webkit-background-clip:text;background-clip:text;color:transparent}
 label{display:block;font-size:12px;color:var(--mut);margin:9px 0 4px}
-input{width:100%;padding:11px 12px;background:rgba(10,15,28,.7);border:1px solid var(--line);border-radius:10px;color:var(--txt);font-size:14px}
+input{width:100%;padding:11px 12px;background:var(--dd-paper);border:1px solid var(--line);border-radius:10px;color:var(--txt);font-size:14px}
 input:focus{outline:none;border-color:var(--acc)}
-.btn{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;font-size:14px;color:#fff;cursor:pointer;background:linear-gradient(100deg,#5b8cff,#7c5cff)}
+.btn{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;font-weight:650;font-size:14px;color:#fff;cursor:pointer;background:var(--dd-soft)}
 .res{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);display:none}
 .res.show{display:block}
 .row{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border:0}.row b{font-variant-numeric:tabular-nums}
-.code{font-weight:800;color:#8fb0ff}
-.tot{font-size:18px;font-weight:900;margin-top:6px}
-.tot b{background:linear-gradient(90deg,#7db0ff,#3ad7c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.code{font-weight:650;color:var(--dd-ink)}
+.tot{font-size:18px;font-weight:650;margin-top:6px}
+.tot b{background:var(--dd-soft);-webkit-background-clip:text;background-clip:text;color:transparent}
 .foot{margin-top:12px;text-align:center;font-size:12px}
-.foot a{color:#8fb4ff;text-decoration:none;font-weight:700}
-.err{color:#ff6a5a;font-size:12.5px;margin-top:8px;min-height:1px}
+.foot a{color:var(--dd-ink);text-decoration:none;font-weight:700}
+.err{color:var(--dd-danger);font-size:12.5px;margin-top:8px;min-height:1px}
 input,button,summary{min-height:44px}button:disabled{opacity:.6}summary{display:flex;align-items:center;cursor:pointer}.note{font-size:12px;line-height:1.5;color:var(--mut)}.row{gap:12px}.row>*{min-width:0;overflow-wrap:anywhere}.row b{text-align:right}.tot{font-size:16px;align-items:baseline}.tot span{flex:1}.tot b{flex:0 0 auto;white-space:nowrap}*:focus-visible{outline:3px solid #9cbcff;outline-offset:3px}
-</style></head>
+</style><link rel="stylesheet" href="/design-system.css?v=1.4">
+</head>
 <body><div class="w">
 <div class="h"><img src="https://daldobro.ru/logo.png" alt="">Калькулятор растаможки из Китая · <b>ДалДобро</b></div>
 <label for="t">Наименование товара</label>

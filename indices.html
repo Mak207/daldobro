@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html data-dd-design="1.4" data-dd-kind="reference" data-dd-page="indices.html" lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,36 +13,36 @@
 :root{--bg:#080b16;--card:rgba(23,30,48,.55);--line:rgba(120,140,190,.14);--txt:#eaf0fb;--mut:#9aa8c6;--acc:#5b8cff;--good:#2fbf71;--warn:#f0b03a;--bad:#ff6a5a;--cyan:#3ad7c8}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
-.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(1200px 800px at 80% -10%,#12204a 0%,transparent 60%),radial-gradient(1000px 700px at -10% 20%,#1a1140 0%,transparent 55%),linear-gradient(180deg,#080b16,#0a1020)}
+.bg{position:fixed;inset:0;z-index:-2;background:var(--dd-soft)}
 .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:14px 0;backdrop-filter:blur(14px);background:rgba(8,11,22,.7);border-bottom:1px solid var(--line)}
-.logo{font-size:20px;font-weight:900;display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:14px 0;backdrop-filter:none;background:var(--dd-paper);border-bottom:1px solid var(--line)}
+.logo{font-size:20px;font-weight:650;display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none}
 .logo img{height:30px;width:30px}
-.logo b{background:linear-gradient(90deg,#7db0ff,#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo b{background:var(--dd-soft);-webkit-background-clip:text;background-clip:text;color:transparent}
 nav a.back{margin-left:auto;color:var(--mut);text-decoration:none;font-size:14px}
 nav a.back:hover{color:var(--txt)}
-h1{font-size:clamp(26px,5vw,38px);margin:34px 0 8px;font-weight:900;letter-spacing:-.5px}
+h1{font-size:clamp(26px,5vw,38px);margin:34px 0 8px;font-weight:650;letter-spacing:-.5px}
 .sub{color:var(--mut);font-size:15.5px;line-height:1.6;max-width:760px}
-.upd{display:inline-block;margin-top:10px;padding:5px 12px;border:1px solid var(--line);border-radius:20px;font-size:12px;color:#bcd0ff;background:rgba(91,140,255,.08)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(16px);padding:24px;margin:22px 0;box-shadow:0 16px 44px rgba(0,0,0,.35)}
+.upd{display:inline-block;margin-top:10px;padding:5px 12px;border:1px solid var(--line);border-radius:20px;font-size:12px;color:var(--dd-ink);background:rgba(91,140,255,.08)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;backdrop-filter:none;padding:24px;margin:22px 0;box-shadow:0 16px 44px rgba(0,0,0,.35)}
 .card h2{margin:0 0 4px;font-size:20px}
 .card .now{float:right;text-align:right}
-.card .now b{font-size:26px;background:linear-gradient(90deg,#7db0ff,#3ad7c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card .now b{font-size:26px;background:var(--dd-soft);-webkit-background-clip:text;background-clip:text;color:transparent}
 .card .now span{display:block;font-size:11.5px;color:var(--mut)}
 .card p{color:var(--mut);font-size:14px;line-height:1.6;margin:6px 0 14px;max-width:700px}
 svg{width:100%;height:190px;display:block}
 .axis{font-size:10.5px;fill:#7f92b8}
-.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:800;margin-left:8px;vertical-align:middle}
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:650;margin-left:8px;vertical-align:middle}
 .b-acc{background:rgba(240,176,58,.15);color:var(--warn)}
 .foot{color:var(--mut);font-size:12.5px;border-top:1px solid var(--line);padding:20px 0 40px;line-height:1.7;margin-top:30px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:26px 0;padding:18px 20px;background:rgba(91,140,255,.07);border:1px solid rgba(91,140,255,.3);border-radius:16px}
-.cta span{color:#c9d8ff;font-size:14.5px;flex:1;min-width:240px;line-height:1.55}
-.cta a{padding:12px 20px;border-radius:12px;font-weight:800;font-size:14px;color:#fff;text-decoration:none;background:linear-gradient(100deg,#5b8cff,#7c5cff);white-space:nowrap}
-.short{background:rgba(91,140,255,.07);border:1px solid rgba(91,140,255,.22);border-radius:14px;padding:16px 18px;margin:18px 0 4px;font-size:14.5px;line-height:1.6;color:#d3e0ff}
+.cta span{color:var(--dd-ink);font-size:14.5px;flex:1;min-width:240px;line-height:1.55}
+.cta a{padding:12px 20px;border-radius:12px;font-weight:650;font-size:14px;color:#fff;text-decoration:none;background:var(--dd-soft);white-space:nowrap}
+.short{background:rgba(91,140,255,.07);border:1px solid rgba(91,140,255,.22);border-radius:14px;padding:16px 18px;margin:18px 0 4px;font-size:14.5px;line-height:1.6;color:var(--dd-ink)}
 .short b{color:#fff}
 .faq{margin:30px 0 0}.faq h2{font-size:20px;margin:0 0 12px}
-.faq details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0;background:rgba(10,15,28,.4)}
-.faq summary{cursor:pointer;font-weight:700;color:#c9d8ff;font-size:14.5px}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0;background:var(--dd-paper)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--dd-ink);font-size:14.5px}
 .faq details p{margin:8px 0 0;font-size:13.5px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -51,30 +51,31 @@ svg{width:100%;height:190px;display:block}
 {"@type":"Question","name":"Как часто обновляются индексы?","acceptedAnswer":{"@type":"Answer","text":"Расчёт запускается регулярно. Частота публикации источников различается; актуальность проверяйте по датам на странице. Время расчёта не заменяет дату исходных данных."}}]}</script>
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(110327454,"init",{clickmap:true,trackLinks:true,webvisor:false});</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/110327454" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<link rel="stylesheet" href="/design-system.css?v=1.4">
 </head>
-<body>
+<body><header class="dd-site-header"><div class="dd-site-bar"><a class="dd-wordmark" href="/" aria-label="ДалДобро — главная">ДалДобро<span>Навигатор по импорту</span></a><nav class="dd-site-nav" aria-label="Основная навигация"><a href="/#calc">Рассчитать ввоз</a><a href="/#company">Проверить компанию</a><a href="/#market">Рынок и правила</a><a href="/#guide">Справочник</a></nav><a class="dd-account-link" href="/#saved">Мои поставки</a></div></header>
 <div class="bg"></div>
 <div class="wrap">
-<nav><a class="logo" href="/"><img src="/logo.png" alt="">Дал<b>Добро</b></a><a class="back" href="/#data">← на главную</a></nav>
+<nav data-dd-legacy-nav><a class="logo" href="/"><img src="/logo.png" alt="">Дал<b>Добро</b></a><a class="back" href="/#market">← на главную</a></nav>
 
 <h1>Индексы рынка ВЭД</h1>
-<p class="sub">Датированные индикаторы рынка ввоза из Китая. Подтверждённые текущие значения и доступная история — бесплатно. Полная история, срезы по маршрутам и алерты — в <a href="/claim.html?plan=indices_pro" style="color:#8fb4ff">Индексах PRO</a>.</p>
+<p class="sub">Датированные индикаторы рынка ввоза из Китая. Подтверждённые текущие значения и доступная история — бесплатно. Полная история, срезы по маршрутам и алерты — в <a href="/claim.html?plan=indices_pro" style="color:var(--dd-ink)">Индексах PRO</a>.</p>
 <div class="short"><b>Коротко:</b> пять индикаторов ввоза из Китая. У каждого набора указана дата исходных данных. <b>Барометр ВЭД</b> — что регуляторно надвигается на 30–90 дней вперёд; <b>Индекс проблем</b> — сколько трения на таможне сейчас; <b>карго</b>, <b>жд</b> и <b>мировой фрахт</b> — сколько стоит довезти. Текущие значения — бесплатно.</div>
 <span class="upd" id="upd">Дата данных загружается…</span>
 
-<div class="card" id="baroCard" style="border-color:rgba(58,215,200,.35);background:linear-gradient(180deg,rgba(58,215,200,.06),rgba(23,30,48,.55))">
+<div class="card" id="baroCard" style="border-color:rgba(58,215,200,.35);background:var(--dd-soft)">
   <div class="now"><b id="baroNow" style="font-size:42px">—</b><span>Барометр ВЭД · шкала 0–100</span></div>
-  <h2>🌡️ Барометр ВЭД <span class="badge" id="baroStatus" style="background:rgba(47,191,113,.15);color:var(--good)">—</span></h2>
-  <p style="max-width:730px"><b style="color:#c9d8ff">Индикатор ближайших изменений.</b> Учитывает проекты, опубликованные акты и сообщения с указанными датами на ближайшие 30–90 дней. Стадия каждого события указана в сводке. Предполагаемая дата проекта может измениться; индекс описывает только доступные источники.</p>
-  <div style="position:relative;height:14px;border-radius:8px;background:linear-gradient(90deg,#2fbf71,#f0b03a,#ff6a5a);margin:36px 0 8px" role="img" aria-label="Шкала регуляторной нагрузки от 0 до 100">
-    <div id="baroBubble" hidden style="position:absolute;top:-30px;left:0%;transform:translateX(-50%);font-size:12px;font-weight:800;color:#fff;background:rgba(10,15,28,.92);border:1px solid var(--line);border-radius:8px;padding:2px 8px;transition:left .7s ease-out;white-space:nowrap">—</div>
+  <h2>Барометр ВЭД <span class="badge" id="baroStatus" style="background:rgba(47,191,113,.15);color:var(--good)">—</span></h2>
+  <p style="max-width:730px"><b style="color:var(--dd-ink)">Индикатор ближайших изменений.</b> Учитывает проекты, опубликованные акты и сообщения с указанными датами на ближайшие 30–90 дней. Стадия каждого события указана в сводке. Предполагаемая дата проекта может измениться; индекс описывает только доступные источники.</p>
+  <div style="position:relative;height:14px;border-radius:8px;background:var(--dd-soft);margin:36px 0 8px" role="img" aria-label="Шкала регуляторной нагрузки от 0 до 100">
+    <div id="baroBubble" hidden style="position:absolute;top:-30px;left:0%;transform:translateX(-50%);font-size:12px;font-weight:650;color:#fff;background:var(--dd-paper);border:1px solid var(--line);border-radius:8px;padding:2px 8px;transition:left .7s ease-out;white-space:nowrap">—</div>
     <div id="baroMark" hidden style="position:absolute;top:-5px;left:0%;width:4px;height:24px;background:#fff;border-radius:2px;box-shadow:0 0 8px rgba(255,255,255,.85);transition:left .7s ease-out"></div>
   </div>
   <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:16px"><span>Низкая нагрузка</span><span>Умеренная</span><span>Высокая</span></div>
   <p id="baroFresh" aria-live="polite" style="font-size:12px;color:var(--mut)"></p>
-  <div id="baroForecast" style="padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(10,15,28,.45);font-size:14.5px;line-height:1.6;color:#c9d8ff">Метеосводка загружается…</div>
-  <p style="margin:14px 0 0;font-size:13px;color:var(--mut)">📅 Найдено событий на 90 дней: <b id="baroCount" style="color:#c9d8ff">—</b>. Детальная метеосводка — каждое изменение с точной датой, фильтр по <b>вашему коду ТН ВЭД</b> и подсказка «что успеть сделать до даты».</p>
-  <a href="/claim.html?plan=indices_pro" style="display:inline-block;margin-top:14px;padding:11px 20px;border-radius:11px;font-weight:800;font-size:14px;color:#fff;text-decoration:none;background:linear-gradient(100deg,#2f9cf5,#3ad7c8)">Смотреть детальный прогноз →</a>
+  <div id="baroForecast" style="padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--dd-paper);font-size:14.5px;line-height:1.6;color:var(--dd-ink)">Метеосводка загружается…</div>
+  <p style="margin:14px 0 0;font-size:13px;color:var(--mut)">📅 Найдено событий на 90 дней: <b id="baroCount" style="color:var(--dd-ink)">—</b>. Детальная метеосводка — каждое изменение с точной датой, фильтр по <b>вашему коду ТН ВЭД</b> и подсказка «что успеть сделать до даты».</p>
+  <a href="/claim.html?plan=indices_pro" style="display:inline-block;margin-top:14px;padding:11px 20px;border-radius:11px;font-weight:650;font-size:14px;color:#fff;text-decoration:none;background:var(--dd-soft)">Смотреть детальный прогноз →</a>
 </div>
 
 <div class="card">
@@ -119,15 +120,15 @@ svg{width:100%;height:190px;display:block}
   <h2 style="margin-top:0">Индексы PRO — за что платят <span class="badge b-acc">4 900 ₽/мес</span></h2>
   <p style="margin-bottom:14px">Подтверждённые текущие значения доступны бесплатно. Подписка не гарантирует наличие свежего наблюдения по каждому источнику.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
-    <div style="padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(10,15,28,.4)"><b style="color:#c9d8ff">🔔 Алерты «раньше всех»</b><br><span style="color:var(--mut);font-size:13px">сигнал в Telegram в момент скачка ставок, обвала платёжного канала, ужесточения — а не постфактум на графике</span></div>
-    <div style="padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(10,15,28,.4)"><b style="color:#c9d8ff">🧭 Срезы по маршрутам</b><br><span style="color:var(--mut);font-size:13px">не усреднённая линия, а ваше направление: море / жд / авиа, порт Китая → порт РФ с таможенным постом</span></div>
-    <div style="padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(10,15,28,.4)"><b style="color:#c9d8ff">🔌 Данные в вашу систему</b><br><span style="color:var(--mut);font-size:13px">выгрузка Excel и доступ по API — чтобы индексы втекали в ваши таблицы и прогнозы автоматически</span></div>
+    <div style="padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--dd-paper)"><b style="color:var(--dd-ink)">🔔 Алерты «раньше всех»</b><br><span style="color:var(--mut);font-size:13px">сигнал в Telegram в момент скачка ставок, обвала платёжного канала, ужесточения — а не постфактум на графике</span></div>
+    <div style="padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--dd-paper)"><b style="color:var(--dd-ink)">🧭 Срезы по маршрутам</b><br><span style="color:var(--mut);font-size:13px">не усреднённая линия, а ваше направление: море / жд / авиа, порт Китая → порт РФ с таможенным постом</span></div>
+    <div style="padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--dd-paper)"><b style="color:var(--dd-ink)">🔌 Данные в вашу систему</b><br><span style="color:var(--mut);font-size:13px">выгрузка Excel и доступ по API — чтобы индексы втекали в ваши таблицы и прогнозы автоматически</span></div>
   </div>
-  <a class="cta" style="display:inline-block;margin:16px 0 0;padding:12px 24px;background:linear-gradient(100deg,#5b8cff,#7c5cff);border:0" href="/claim.html?plan=indices_pro">Подключить PRO →</a>
+  <a class="cta" style="display:inline-block;margin:16px 0 0;padding:12px 24px;background:var(--dd-soft);border:0" href="/claim.html?plan=indices_pro">Подключить PRO →</a>
 </div>
 <div class="cta" style="background:rgba(58,215,200,.06);border-color:rgba(58,215,200,.25)">
   <span>Обзоры индексов — в нашем Telegram-канале.</span>
-  <a href="https://t.me/DalDobro_media" style="background:linear-gradient(100deg,#2f9cf5,#3ad7c8)">Подписаться на канал →</a>
+  <a href="https://t.me/DalDobro_media" style="background:var(--dd-soft)">Подписаться на канал →</a>
 </div>
 
 <div class="faq">
@@ -137,7 +138,7 @@ svg{width:100%;height:190px;display:block}
   <details><summary>Как часто обновляются?</summary><p>Расчёт запускается регулярно. Частота публикации источников различается; актуальность проверяйте по датам на странице. Время расчёта не заменяет дату исходных данных.</p></details>
 </div>
 
-<div class="foot"><b>ДалДобро</b> — независимый навигатор по ввозу из Китая. Значения навигационные и не являются офертой. © ДалДобро · <a href="/" style="color:#a9c2ff">daldobro.ru</a></div>
+<div class="foot"><b>ДалДобро</b> — независимый навигатор по ввозу из Китая. Значения навигационные и не являются офертой. © ДалДобро · <a href="/" style="color:var(--dd-ink)">daldobro.ru</a></div>
 </div>
 
 <script>
@@ -263,4 +264,4 @@ function renderRailIndex(e){
 fetch('data/indices.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('indices');return r.json();}).then(renderIndices).catch(()=>{renderIndices({data_status:'unavailable'});document.getElementById('upd').textContent='Данные временно недоступны.';});
 fetch('data/erai.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('erai');return r.json();}).then(renderRailIndex).catch(()=>renderRailIndex({}));
 </script>
-<!--dd-analytics-patch--><div id="ddCk" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#1f2937;color:#e5e7eb;padding:12px 16px;border-radius:10px;font:14px/1.45 system-ui,Arial;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:720px;margin:0 auto">Мы используем cookie и Яндекс.Метрику для аналитики. Оставаясь на сайте, вы соглашаетесь с <a href="/oferta.html" style="color:#93c5fd">условиями</a>.<button onclick="try{localStorage.dd_cookie_ok='1'}catch(e){};document.getElementById('ddCk').style.display='none'" style="margin-left:12px;background:#2563eb;color:#fff;border:0;padding:7px 16px;border-radius:8px;cursor:pointer">Принять</button></div><script>/*dd-patch*/(function(){try{var b=document.getElementById("ddCk");if(b&&!localStorage.dd_cookie_ok)b.style.display="block";}catch(e){}try{var _o=window.ddTrack;if(typeof _o==="function"&&!_o._ym){var w=function(t,x){try{if(window.ym)ym(110327454,"reachGoal",t,(x&&x.c)?{plan:x.c}:undefined);}catch(e){}return _o.apply(this,arguments);};w._ym=1;window.ddTrack=w;}}catch(e){}})();</script></body></html>
+<!--dd-analytics-patch--><div id="ddCk" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#1f2937;color:var(--dd-ink);padding:12px 16px;border-radius:10px;font:14px/1.45 system-ui,Arial;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:720px;margin:0 auto">Мы используем cookie и Яндекс.Метрику для аналитики. Оставаясь на сайте, вы соглашаетесь с <a href="/oferta.html" style="color:var(--dd-ink)">условиями</a>.<button onclick="try{localStorage.dd_cookie_ok='1'}catch(e){};document.getElementById('ddCk').style.display='none'" style="margin-left:12px;background:#2563eb;color:#fff;border:0;padding:7px 16px;border-radius:8px;cursor:pointer">Принять</button></div><script>/*dd-patch*/(function(){try{var b=document.getElementById("ddCk");if(b&&!localStorage.dd_cookie_ok)b.style.display="block";}catch(e){}try{var _o=window.ddTrack;if(typeof _o==="function"&&!_o._ym){var w=function(t,x){try{if(window.ym)ym(110327454,"reachGoal",t,(x&&x.c)?{plan:x.c}:undefined);}catch(e){}return _o.apply(this,arguments);};w._ym=1;window.ddTrack=w;}}catch(e){}})();</script></body></html>

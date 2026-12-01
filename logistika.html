@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<!doctype html><html data-dd-design="1.4" data-dd-kind="reference" data-dd-page="logistika.html" lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ДалДобро · Логистический дайджест</title>
 <style>
@@ -15,7 +15,7 @@ h1{font-size:25px;margin:0 0 6px}
 .fresh{font-size:12.5px;color:var(--muted);margin:0 0 16px;display:flex;align-items:center;gap:6px}
 .fresh .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--greenbg)}
 .fresh b{color:var(--text)}
-.pay{background:linear-gradient(135deg,var(--amberbg),var(--greenbg));border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.pay{background:var(--dd-soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
 .pay b{color:var(--text)} .pay a{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;padding:9px 16px;border-radius:10px;font-weight:600;font-size:14px}
 body.paid .pay{display:none}
 .theme{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
@@ -26,13 +26,14 @@ body.paid .pay{display:none}
 .item.money{transition:filter .15s}
 body:not(.paid) .item.money{filter:blur(5px);-webkit-user-select:none;user-select:none}
 .foot{color:var(--muted);font-size:11.5px;margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
-</style><script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(110327454,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/110327454" style="position:absolute;left:-9999px" alt=""/></div></noscript><link rel="canonical" href="https://daldobro.ru/logistika.html"></head><body><div class="wrap">
+</style><script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(110327454,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/110327454" style="position:absolute;left:-9999px" alt=""/></div></noscript><link rel="canonical" href="https://daldobro.ru/logistika.html"><link rel="stylesheet" href="/design-system.css?v=1.4">
+</head><body><header class="dd-site-header"><div class="dd-site-bar"><a class="dd-wordmark" href="/" aria-label="ДалДобро — главная">ДалДобро<span>Навигатор по импорту</span></a><nav class="dd-site-nav" aria-label="Основная навигация"><a href="/#calc">Рассчитать ввоз</a><a href="/#company">Проверить компанию</a><a href="/#market">Рынок и правила</a><a href="/#guide">Справочник</a></nav><a class="dd-account-link" href="/#saved">Мои поставки</a></div></header><div class="wrap">
 <p class="eyebrow">ДалДобро · логистика</p>
 <h1>Логистический дайджест</h1>
 <p class="sub">Что происходит в логистике ввоза — заторы и сроки на границе, ставки фрахта, контейнеры и ж/д, приёмка на маркетплейсы. Сводка недели, чтобы не читать десяток источников.</p>
 <div class="fresh" id="fresh"></div>
 <div id="paybox"></div>
-<div id="out"></div>
+<div id="out"><p class="dd-empty-note">Сводка появится после проверки доступных источников. Дата наблюдений будет указана рядом с данными.</p></div>
 <p class="foot">Сводка составлена по открытой отраслевой повестке за последние ~8 дней. Обновляется еженедельно. Оценки навигационные, перед решением сверяйтесь с перевозчиком.</p>
 </div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -117,7 +118,7 @@ function block(title,head,items,gateFrom){
 var H="";
 // 000) ТРАФИК РФ-ПОРТОВ (объективно, спутниковый AIS PortWatch)
 if((PW.ports&&PW.ports.length)||(PW.chokepoints&&PW.chokepoints.length)){
-  H+='<div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:6px 0 8px">🚢 Трафик и загрузка РФ-портов (объективно, спутник)</div>';
+  H+='<div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:6px 0 8px">Трафик и загрузка РФ-портов (объективно, спутник)</div>';
   var top=(PW.ports||[]).slice(0,8);
   H+='<div class="theme"><div class="cnt">Заходы судов и импорт по портам РФ — по спутниковым данным (IMF PortWatch), обновление еженедельно. Объективно, не по каналам.</div>'+
      top.map(function(p){return '<div class="item"><b>'+esc(p.port)+'</b>: заходов '+p.portcalls_last+' (ср.нед '+p.portcalls_avg7+') · контейнеровозов '+(p.container_last!=null?p.container_last:'—')+'</div>';}).join("");
@@ -127,7 +128,7 @@ if((PW.ports&&PW.ports.length)||(PW.chokepoints&&PW.chokepoints.length)){
 }
 // 00) ОПЕРЕЖАЮЩИЙ ИНДИКАТОР — суда в РФ через зарубежные ворота (объективно, AIS)
 if(GATE.gates&&GATE.gates.length){
-  H+='<div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:6px 0 8px">🌍 Опережающий индикатор — суда идут в РФ (AIS, за 24ч)</div>';
+  H+='<div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:6px 0 8px">Опережающий индикатор — суда идут в РФ (AIS, за 24ч)</div>';
   H+='<div class="theme"><div class="cnt">Через какие зарубежные «ворота» сейчас идут суда в РФ — прибытие в РФ-порты через лаг. Объективно, по спутниковым/наземным AIS.</div>'+
      GATE.gates.map(function(g){return '<div class="item"><b>'+esc(g.gate)+'</b>: в РФ идут <b>'+g.to_rf+'</b> судов · всего в воротах '+g.total+' · прибытие ~'+esc(g.lag)+'</div>';}).join("")+
      '<div class="item" style="color:var(--muted);font-size:12px">данные на '+esc(aisSource)+"</div></div>";
@@ -135,7 +136,7 @@ if(GATE.gates&&GATE.gates.length){
 // 0) Датированные наблюдения ставок; архив не является текущей котировкой.
 const rateEntries=ddRouteRateEntries(RATES).filter(e=>e.state.current);
 if(rateEntries.length){
-  H+='<div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:6px 0 8px">💰 Наблюдения ставок по направлениям ('+esc(RATES.unit||'$/кг')+')</div>';
+  H+='<div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:6px 0 8px">Наблюдения ставок по направлениям ('+esc(RATES.unit||'$/кг')+')</div>';
   H+='<div class="theme"><div class="cnt">Дата относится к конкретному наблюдению. Архивные ставки не описывают текущий рынок и не используются в калькуляторе. Текущую котировку подтверждает перевозчик.</div>'+
     rateEntries.map(function(e){var r=e.row,s=e.state;return '<div class="item">'+esc(r.cn)+' → '+esc(r.ru)+': '+
       '<b style="color:#5bffc0">'+s.price+' $/кг</b>'+
@@ -143,24 +144,24 @@ if(rateEntries.length){
 }
 // A) СТАТУС МАРШРУТОВ (по погранпереходам/портам)
 if((DATA.routes||[]).length){
-  H+='<div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:6px 0 8px">🚧 Статус маршрутов доставки</div>';
-  H+=DATA.routes.map(function(r){return block("📍 "+r.node,"упоминаний за неделю: "+r.count+(paid?"":" · детали — по подписке"),r.items,1);}).join("");
+  H+='<div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:6px 0 8px">Статус маршрутов доставки</div>';
+  H+=DATA.routes.map(function(r){return block(r.node,"упоминаний за неделю: "+r.count+(paid?"":" · детали — по подписке"),r.items,1);}).join("");
 }
 // B) МАРКЕТПЛЕЙСЫ WB/OZON (для селлеров)
 if((DATA.marketplace||[]).length){
-  H+='<div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px">🛒 Логистика маркетплейсов (WB/Ozon)</div>';
+  H+='<div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px">Логистика маркетплейсов (WB/Ozon)</div>';
   H+=block("Приёмка, коэффициенты, поставки на склад","для селлеров"+(paid?"":" · сводка — по подписке"),DATA.marketplace,1);
 }
 // B2) Ж/Д КИТАЙ–РФ (релизы)
 var rr=(RAIL.recent||[]);
 if(rr.length){
-  H+='<div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px">🚂 Ж/д Китай–РФ — свежие релизы</div>';
+  H+='<div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px">Ж/д Китай–РФ — свежие релизы</div>';
   H+='<div class="theme"><div class="cnt">Отраслевые релизы по железнодорожным перевозкам с Китаем (коридоры, объёмы, погранпереходы).</div>'+
      rr.map(function(x,i){var cls=(!paid&&i>=1)?"item money":"item";return '<div class="'+cls+'">'+esc(x.title)+'</div>';}).join("")+'</div>';
 }
 // C) ТЕМЫ НЕДЕЛИ
 if((DATA.themes||[]).length){
-  H+='<div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px">📰 Темы недели</div>';
+  H+='<div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px">Темы недели</div>';
   H+=DATA.themes.map(function(t){return block(t.name,"упоминаний за неделю: "+t.count+(paid?"":" · сводка — по подписке"),t.items,1);}).join("");
 }
 if(!rateEntries.length)H+='<div class="theme"><div class="cnt">В доступной выборке нет подтверждённых текущих котировок. Запросите предложение у перевозчика.</div></div>';
@@ -169,4 +170,4 @@ out.innerHTML=H||'<div class="theme"><div class="cnt">Нет подтвержд�
 
 }
 ddProLoad('logistics', renderLogistics);
-</script><!--dd-analytics-patch--><div id="ddCk" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#1f2937;color:#e5e7eb;padding:12px 16px;border-radius:10px;font:14px/1.45 system-ui,Arial;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:720px;margin:0 auto">Мы используем cookie и Яндекс.Метрику для аналитики. Оставаясь на сайте, вы соглашаетесь с <a href="/oferta.html" style="color:#93c5fd">условиями</a>.<button onclick="try{localStorage.dd_cookie_ok='1'}catch(e){};document.getElementById('ddCk').style.display='none'" style="margin-left:12px;background:#2563eb;color:#fff;border:0;padding:7px 16px;border-radius:8px;cursor:pointer">Принять</button></div><script>/*dd-patch*/(function(){try{var b=document.getElementById("ddCk");if(b&&!localStorage.dd_cookie_ok)b.style.display="block";}catch(e){}try{var _o=window.ddTrack;if(typeof _o==="function"&&!_o._ym){var w=function(t,x){try{if(window.ym)ym(110327454,"reachGoal",t,(x&&x.c)?{plan:x.c}:undefined);}catch(e){}return _o.apply(this,arguments);};w._ym=1;window.ddTrack=w;}}catch(e){}})();</script></body></html>
+</script><!--dd-analytics-patch--><div id="ddCk" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#1f2937;color:var(--dd-ink);padding:12px 16px;border-radius:10px;font:14px/1.45 system-ui,Arial;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:720px;margin:0 auto">Мы используем cookie и Яндекс.Метрику для аналитики. Оставаясь на сайте, вы соглашаетесь с <a href="/oferta.html" style="color:var(--dd-ink)">условиями</a>.<button onclick="try{localStorage.dd_cookie_ok='1'}catch(e){};document.getElementById('ddCk').style.display='none'" style="margin-left:12px;background:#2563eb;color:#fff;border:0;padding:7px 16px;border-radius:8px;cursor:pointer">Принять</button></div><script>/*dd-patch*/(function(){try{var b=document.getElementById("ddCk");if(b&&!localStorage.dd_cookie_ok)b.style.display="block";}catch(e){}try{var _o=window.ddTrack;if(typeof _o==="function"&&!_o._ym){var w=function(t,x){try{if(window.ym)ym(110327454,"reachGoal",t,(x&&x.c)?{plan:x.c}:undefined);}catch(e){}return _o.apply(this,arguments);};w._ym=1;window.ddTrack=w;}}catch(e){}})();</script></body></html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html data-dd-design="1.4" data-dd-kind="reference" data-dd-page="claim.html" lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,50 +11,50 @@
 :root{--bg:#080b16;--card:rgba(23,30,48,.55);--line:rgba(120,140,190,.14);--txt:#eaf0fb;--mut:#9aa8c6;--acc:#5b8cff;--good:#2fbf71;--warn:#f0b03a;--bad:#ff6a5a}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
-.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(1200px 800px at 80% -10%,#12204a 0%,transparent 60%),radial-gradient(1000px 700px at -10% 20%,#1a1140 0%,transparent 55%),linear-gradient(180deg,#080b16,#0a1020)}
+.bg{position:fixed;inset:0;z-index:-2;background:var(--dd-soft)}
 .wrap{max-width:920px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:14px 0;backdrop-filter:blur(14px);background:rgba(8,11,22,.7);border-bottom:1px solid var(--line)}
-.logo{font-size:20px;font-weight:900;display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:14px 0;backdrop-filter:none;background:var(--dd-paper);border-bottom:1px solid var(--line)}
+.logo{font-size:20px;font-weight:650;display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none}
 .logo img{height:30px;width:30px}
-.logo b{background:linear-gradient(90deg,#7db0ff,#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo b{background:var(--dd-soft);-webkit-background-clip:text;background-clip:text;color:transparent}
 nav a.back{margin-left:auto;color:var(--mut);text-decoration:none;font-size:14px}
-h1{font-size:clamp(24px,5vw,34px);margin:32px 0 8px;font-weight:900}
+h1{font-size:clamp(24px,5vw,34px);margin:32px 0 8px;font-weight:650}
 .sub{color:var(--mut);font-size:15px;line-height:1.6;max-width:720px}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:26px 0}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;transition:.15s;position:relative}
 .plan:hover{border-color:var(--acc);transform:translateY(-2px)}
 .plan.sel{border-color:var(--good);background:rgba(47,191,113,.07)}
-.plan .t{font-weight:800;font-size:15px;margin-bottom:6px}
-.plan .p{font-size:23px;font-weight:900;background:linear-gradient(90deg,#7db0ff,#3ad7c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan .t{font-weight:650;font-size:15px;margin-bottom:6px}
+.plan .p{font-size:23px;font-weight:650;background:var(--dd-soft);-webkit-background-clip:text;background-clip:text;color:transparent}
 .plan .d{color:var(--mut);font-size:12.5px;line-height:1.55;margin-top:8px}
-.plan .hit{position:absolute;top:-9px;right:12px;font-size:10px;font-weight:800;padding:3px 10px;border-radius:10px;background:linear-gradient(100deg,#5b8cff,#7c5cff);color:#fff}
+.plan .hit{position:absolute;top:-9px;right:12px;font-size:10px;font-weight:650;padding:3px 10px;border-radius:10px;background:var(--dd-soft);color:#fff}
 .grp{margin:24px 0 8px}
-.grp-h{font-size:16px;font-weight:800;color:#dbe6fb;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.grp-h{font-size:16px;font-weight:650;color:var(--dd-ink);margin:0 0 4px;display:flex;align-items:center;gap:8px}
 .grp-s{font-size:13px;color:var(--mut);margin:0 0 14px}
 .plan .p .per{font-size:13px;font-weight:600;color:var(--mut);-webkit-text-fill-color:var(--mut)}
-.plan .p .old{font-size:13px;color:#7787a5;text-decoration:line-through;font-weight:400;-webkit-text-fill-color:#7787a5}
-.plan .for{font-size:12.5px;color:#8fd7ff;margin:8px 0 10px;font-weight:700}
+.plan .p .old{font-size:13px;color:var(--dd-accent);text-decoration:line-through;font-weight:400;-webkit-text-fill-color:#7787a5}
+.plan .for{font-size:12.5px;color:var(--dd-ink);margin:8px 0 10px;font-weight:700}
 .plan .feat{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px}
 .plan .feat li{font-size:12.5px;color:var(--mut);padding-left:18px;position:relative;line-height:1.42}
-.plan .feat li:before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:800}
-.plan .note{font-size:11.5px;color:#8fa0bf;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.plan .feat li:before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:650}
+.plan .note{font-size:11.5px;color:var(--dd-ink);margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0}
 .card h2{margin:0 0 12px;font-size:18px}
 label{display:block;font-size:12.5px;color:var(--mut);margin:12px 0 6px}
-input{width:100%;padding:12px 14px;background:rgba(10,15,28,.7);border:1px solid var(--line);border-radius:12px;color:var(--txt);font-size:15px}
+input{width:100%;padding:12px 14px;background:var(--dd-paper);border:1px solid var(--line);border-radius:12px;color:var(--txt);font-size:15px}
 input:focus{outline:none;border-color:var(--acc)}
 .row{display:flex;gap:12px}.row>div{flex:1}
-.btn{margin-top:16px;width:100%;padding:14px;border:0;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(100deg,#5b8cff,#7c5cff)}
+.btn{margin-top:16px;width:100%;padding:14px;border:0;border-radius:12px;font-size:15px;font-weight:650;cursor:pointer;color:#fff;background:var(--dd-soft)}
 .btn:disabled{opacity:.6}
 .prev{margin-top:14px;padding:14px;border:1px solid rgba(47,191,113,.4);border-radius:13px;background:rgba(47,191,113,.06);display:none}
 .prev b{font-size:15px}
 .prev .f{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:var(--mut)}
-.prev .f span:last-child{color:#dbe6fb;font-weight:700}
+.prev .f span:last-child{color:var(--dd-ink);font-weight:700}
 .err{color:var(--bad);font-size:13.5px;margin-top:10px}
 .ok{color:var(--good);font-size:13.5px;margin-top:10px}
 .foot{color:var(--mut);font-size:12.5px;border-top:1px solid var(--line);padding:20px 0 40px;line-height:1.7;margin-top:26px}
 .paykind{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.pk{flex:1 1 240px;display:block;padding:12px 14px;border:1px solid var(--line);border-radius:13px;cursor:pointer;font-size:14px;font-weight:700;background:rgba(10,15,28,.4)}
+.pk{flex:1 1 240px;display:block;padding:12px 14px;border:1px solid var(--line);border-radius:13px;cursor:pointer;font-size:14px;font-weight:700;background:var(--dd-paper)}
 .pk span{display:block;font-weight:400;font-size:12px;color:var(--mut);margin-top:3px}
 .pk input{display:none}
 .pk.sel{border-color:var(--acc);background:rgba(91,140,255,.1)}
@@ -64,11 +64,11 @@ input:focus{outline:none;border-color:var(--acc)}
 .qr-r{flex:1;min-width:240px}
 .qr-r b{font-size:15px}
 .qr-r p{color:var(--mut);font-size:13px;line-height:1.6;margin:8px 0}
-.qr-r a{color:#8fd7ff}
+.qr-r a{color:var(--dd-ink)}
 .qr-btns{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.qr-btns button{padding:10px 16px;border-radius:11px;border:1px solid rgba(91,140,255,.4);background:rgba(23,30,48,.6);color:#cfe0ff;font-weight:700;cursor:pointer;font-size:13px}
+.qr-btns button{padding:10px 16px;border-radius:11px;border:1px solid rgba(91,140,255,.4);background:var(--dd-paper);color:var(--dd-ink);font-weight:700;cursor:pointer;font-size:13px}
 #payState{font-size:12.5px;color:var(--warn)}
-#payState.ok{color:var(--good);font-weight:800}
+#payState.ok{color:var(--good);font-weight:650}
 #invoiceArea{display:none}
 @media print{
   body{background:#fff!important}
@@ -77,30 +77,31 @@ input:focus{outline:none;border-color:var(--acc)}
   body>#invoiceArea{display:block!important;color:#111;background:#fff;font-family:Arial;font-size:13px;line-height:1.55;padding:8px}
   #invoiceArea *{color:#111}
   #invoiceArea h1{color:#12235c!important}
-  #invoiceArea .mut,#invoiceArea .disc{color:#667!important}
+  #invoiceArea .mut,#invoiceArea .disc{color:var(--dd-accent)!important}
   #invoiceArea .ih{display:flex;gap:14px;align-items:center;border-bottom:2px solid #1a3fa8;padding-bottom:10px;margin-bottom:16px}
   #invoiceArea .ih img{width:58px;height:58px}
   #invoiceArea h1{font-size:19px;margin:0;color:#12235c}
-  #invoiceArea .mut{color:#556;font-size:11.5px}
+  #invoiceArea .mut{color:var(--dd-accent);font-size:11.5px}
   #invoiceArea table{width:100%;border-collapse:collapse;margin:12px 0}
   #invoiceArea td{padding:7px 4px;border-bottom:1px solid #ccd}
   #invoiceArea td:last-child{text-align:right;white-space:nowrap}
   #invoiceArea .tot td{font-weight:bold;font-size:16px;color:#12235c;border-bottom:0}
   #invoiceArea .qrrow{display:flex;gap:18px;align-items:center;margin-top:14px}
   #invoiceArea .qrrow img{width:150px;height:150px}
-  #invoiceArea .disc{margin-top:18px;padding-top:8px;border-top:1px solid #ccd;color:#667;font-size:10.5px}
+  #invoiceArea .disc{margin-top:18px;padding-top:8px;border-top:1px solid #ccd;color:var(--dd-accent);font-size:10.5px}
 }
-</style><script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(110327454,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/110327454" style="position:absolute;left:-9999px" alt=""/></div></noscript></head>
-<body>
+</style><script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(110327454,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});</script><noscript><div><img src="https://mc.yandex.ru/watch/110327454" style="position:absolute;left:-9999px" alt=""/></div></noscript><link rel="stylesheet" href="/design-system.css?v=1.4">
+</head>
+<body><header class="dd-site-header"><div class="dd-site-bar"><a class="dd-wordmark" href="/" aria-label="ДалДобро — главная">ДалДобро<span>Навигатор по импорту</span></a><nav class="dd-site-nav" aria-label="Основная навигация"><a href="/#calc">Рассчитать ввоз</a><a href="/#company">Проверить компанию</a><a href="/#market">Рынок и правила</a><a href="/#guide">Справочник</a></nav><a class="dd-account-link" href="/#saved">Мои поставки</a></div></header>
 <div class="bg"></div>
 <div class="wrap">
-<nav><a class="logo" href="/"><img src="/logo.png" alt="">Дал<b>Добро</b></a><a class="back" href="/">← на главную</a></nav>
+<nav data-dd-legacy-nav><a class="logo" href="/"><img src="/logo.png" alt="">Дал<b>Добро</b></a><a class="back" href="/">← на главную</a></nav>
 
 <h1>Тарифы ДалДобро</h1>
 <p class="sub">Расчёт себестоимости, подбор кода ТН ВЭД и калькулятор — <b>бесплатно и без регистрации</b>. Платные тарифы — для двух ролей. Выберите свою. Подключение онлайн, активация после оплаты в течение рабочего дня.</p>
 
 <div class="grp">
-  <div class="grp-h">🧭 Импортёру — данные и защита сделки</div>
+  <div class="grp-h">Импортёру — данные и защита сделки</div>
   <div class="grp-s">Вы везёте товар из Китая и хотите не переплатить и не нарваться.</div>
   <div class="plans" id="plansImp">
     <div class="plan" data-plan="check_full">
@@ -127,7 +128,7 @@ input:focus{outline:none;border-color:var(--acc)}
 </div>
 
 <div class="grp">
-  <div class="grp-h">🤝 Исполнителю — попасть к клиентам в момент выбора</div>
+  <div class="grp-h">Исполнителю — попасть к клиентам в момент выбора</div>
   <div class="grp-s">Вы брокер или логист. Наши пользователи уже посчитали себестоимость и выбирают, с кем везти — покажитесь им здесь.</div>
   <div class="plans" id="plansExe">
     <div class="plan" data-plan="card_month">
@@ -155,7 +156,7 @@ input:focus{outline:none;border-color:var(--acc)}
 
 <div class="card">
   <h2 id="formTitle">Подключение</h2>
-  <div id="reportValue" style="display:none;margin:2px 0 14px;padding:14px 16px;background:rgba(63,200,212,.06);border:1px solid rgba(63,200,212,.25);border-radius:12px;font-size:13.5px;line-height:1.7"><b style="color:#5bd9e0">Что вы получите в отчёте (490 ₽):</b><div style="margin-top:6px;color:var(--ink)">✓ Допуск к таможне: есть ли компания в реестре таможенных представителей ФТС, с какого года, действует ли статус<br>✓ <b>Реальная ВЭД-активность</b>: что компания фактически декларирует — товары, коды ТН ВЭД, изготовители и страны, период поставок<br>✓ <b>Судебные споры с таможней</b>: судилась ли компания по тарифу/классификации/стоимости, с каким исходом — сигнал риска доначислений<br>✓ Масштаб и профиль деятельности, красные флаги перед сделкой<br><span style="color:var(--mut);font-size:12.5px">Данные, которых нет в обычных сервисах по ИНН. Отчёт придёт на e-mail.</span></div></div>
+  <div id="reportValue" style="display:none;margin:2px 0 14px;padding:14px 16px;background:rgba(63,200,212,.06);border:1px solid rgba(63,200,212,.25);border-radius:12px;font-size:13.5px;line-height:1.7"><b style="color:var(--dd-accent)">Что вы получите в отчёте (490 ₽):</b><div style="margin-top:6px;color:var(--ink)">✓ Допуск к таможне: есть ли компания в реестре таможенных представителей ФТС, с какого года, действует ли статус<br>✓ <b>Реальная ВЭД-активность</b>: что компания фактически декларирует — товары, коды ТН ВЭД, изготовители и страны, период поставок<br>✓ <b>Судебные споры с таможней</b>: судилась ли компания по тарифу/классификации/стоимости, с каким исходом — сигнал риска доначислений<br>✓ Масштаб и профиль деятельности, красные флаги перед сделкой<br><span style="color:var(--mut);font-size:12.5px">Данные, которых нет в обычных сервисах по ИНН. Отчёт придёт на e-mail.</span></div></div>
   <div class="row">
     <div><label>ИНН компании (для карточки — автозаполним из реестра)</label><input id="inn" inputmode="numeric" placeholder="например: 7701719519" maxlength="12"></div>
     <div><label>E-mail (чек и доступ)</label><input id="email" type="email" placeholder="you@company.ru"></div>
@@ -177,14 +178,14 @@ input:focus{outline:none;border-color:var(--acc)}
       <b>Счёт сформирован — оплатите по QR</b>
       <p>Отсканируйте QR из приложения банка (в т.ч. бизнес-приложения) или откройте <a href="#" id="qrLink" target="_blank" rel="noopener">страницу оплаты</a>. Кассовый чек придёт на указанный e-mail. Услуга активируется автоматически после оплаты.</p>
       <div class="qr-btns">
-        <button type="button" onclick="printInvoice()">🖨 Распечатать счёт</button>
+        <button type="button" onclick="printInvoice()">Распечатать счёт</button>
         <span id="payState">ожидаем оплату…</span>
       </div>
     </div>
   </div>
 </div>
 
-<div class="foot">Оплата через ЮKassa (карты, СБП). Нажимая «Перейти к оплате», вы соглашаетесь с <a href="/oferta.html" style="color:#8fb4ff">публичной офертой</a>: услуга информационная, активация — после подтверждения платежа, чек придёт на e-mail. Вопросы: <a href="mailto:hello@daldobro.ru" style="color:#a9c2ff">hello@daldobro.ru</a> · <a href="https://t.me/daldobro_bot" style="color:#a9c2ff">@daldobro_bot</a></div>
+<div class="foot">Оплата через ЮKassa (карты, СБП). Нажимая «Перейти к оплате», вы соглашаетесь с <a href="/oferta.html" style="color:var(--dd-ink)">публичной офертой</a>: услуга информационная, активация — после подтверждения платежа, чек придёт на e-mail. Вопросы: <a href="mailto:hello@daldobro.ru" style="color:var(--dd-ink)">hello@daldobro.ru</a> · <a href="https://t.me/daldobro_bot" style="color:var(--dd-ink)">@daldobro_bot</a></div>
 </div>
 
 <script>
@@ -361,4 +362,4 @@ function printInvoice(){
 </script>
 <script src="/qr.js"></script>
 <div id="invoiceArea"></div>
-<!--dd-analytics-patch--><div id="ddCk" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#1f2937;color:#e5e7eb;padding:12px 16px;border-radius:10px;font:14px/1.45 system-ui,Arial;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:720px;margin:0 auto">Мы используем cookie и Яндекс.Метрику для аналитики. Оставаясь на сайте, вы соглашаетесь с <a href="/oferta.html" style="color:#93c5fd">условиями</a>.<button onclick="try{localStorage.dd_cookie_ok='1'}catch(e){};document.getElementById('ddCk').style.display='none'" style="margin-left:12px;background:#2563eb;color:#fff;border:0;padding:7px 16px;border-radius:8px;cursor:pointer">Принять</button></div><script>/*dd-patch*/(function(){try{var b=document.getElementById("ddCk");if(b&&!localStorage.dd_cookie_ok)b.style.display="block";}catch(e){}try{var _o=window.ddTrack;if(typeof _o==="function"&&!_o._ym){var w=function(t,x){try{if(window.ym)ym(110327454,"reachGoal",t,(x&&x.c)?{plan:x.c}:undefined);}catch(e){}return _o.apply(this,arguments);};w._ym=1;window.ddTrack=w;}}catch(e){}})();</script></body></html>
+<!--dd-analytics-patch--><div id="ddCk" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#1f2937;color:var(--dd-ink);padding:12px 16px;border-radius:10px;font:14px/1.45 system-ui,Arial;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:720px;margin:0 auto">Мы используем cookie и Яндекс.Метрику для аналитики. Оставаясь на сайте, вы соглашаетесь с <a href="/oferta.html" style="color:var(--dd-ink)">условиями</a>.<button onclick="try{localStorage.dd_cookie_ok='1'}catch(e){};document.getElementById('ddCk').style.display='none'" style="margin-left:12px;background:#2563eb;color:#fff;border:0;padding:7px 16px;border-radius:8px;cursor:pointer">Принять</button></div><script>/*dd-patch*/(function(){try{var b=document.getElementById("ddCk");if(b&&!localStorage.dd_cookie_ok)b.style.display="block";}catch(e){}try{var _o=window.ddTrack;if(typeof _o==="function"&&!_o._ym){var w=function(t,x){try{if(window.ym)ym(110327454,"reachGoal",t,(x&&x.c)?{plan:x.c}:undefined);}catch(e){}return _o.apply(this,arguments);};w._ym=1;window.ddTrack=w;}}catch(e){}})();</script><script defer src="/design-accessibility.js?v=1.4"></script></body></html>
