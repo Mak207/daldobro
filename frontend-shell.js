@@ -31,6 +31,13 @@ document.querySelector('.skip')?.addEventListener('click',event=>{
  event.preventDefault();main.focus({preventScroll:true});main.scrollIntoView({block:'start',behavior:'instant'});
 });
 const tg=document.querySelector('meta[name="dd-miniapp"]')?window.Telegram?.WebApp:null;
+// Let Telegram open its own public channel, with the ordinary href as fallback.
+document.addEventListener('click',event=>{
+ if(!tg||typeof tg.openTelegramLink!=='function'||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ const anchor=event.target.closest('a[href="https://t.me/DalDobro_media"]');
+ if(!anchor)return;
+ try{tg.openTelegramLink(anchor.href);event.preventDefault();}catch{}
+});
 const back=tg?.BackButton;
 let routeStack=[current()],backNavigation=false;
 function update(){

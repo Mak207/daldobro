@@ -15,3 +15,54 @@ summary{min-height:44px}
 .history-btn,button{overflow-wrap:anywhere}
 html[data-miniapp="true"] body{padding-top:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset-top,0px));padding-bottom:max(env(safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px))}
 @media(max-width:720px){.top nav a{padding-block:10px}.account{min-height:44px}.foot a{display:flex;align-items:center;min-height:44px}.inline-links{gap:8px 16px}.line-item{gap:10px}.line-item>span{flex:1}.line-item>b{max-width:56%}}
+
+/* Market forecasting is the home page's primary service. */
+html[data-dd-design][data-dd-kind=workspace] .forecast-hero{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:64px;align-items:start;padding:0 0 40px}
+.forecast-intro,.forecast-preview{min-width:0}
+.forecast-kicker{font-size:14px;font-weight:650;color:var(--dd-accent);margin:0 0 12px}
+html[data-dd-design][data-dd-kind=workspace] .forecast-hero h1{font-size:clamp(38px,4vw,56px);line-height:1.12;letter-spacing:-.035em;font-weight:650;max-width:18ch;margin:0 0 22px;overflow-wrap:normal}
+.forecast-lead{font-size:19px;line-height:1.6;margin:0 0 22px;max-width:46ch;color:var(--dd-ink)}
+.forecast-actions{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.forecast-actions .primary{display:inline-flex;align-items:center;justify-content:center;width:auto;margin:0;font-size:15px;line-height:1.45;padding:13px 20px;text-decoration:none}
+.forecast-open{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:600;text-decoration:none}
+.forecast-open:hover{text-decoration:underline}
+.forecast-note{font-size:13px;line-height:1.55;color:var(--dd-muted);margin:15px 0 0;max-width:52ch}
+.forecast-preview{border-left:1px solid var(--dd-line);padding:2px 0 0 28px}
+html[data-dd-design][data-dd-kind=workspace] .forecast-preview>h2{font-size:21px;margin:0 0 14px}
+.forecast-list{display:block;margin:0}
+html[data-dd-design][data-dd-kind=workspace] .forecast-list .entry{padding:13px 0;border-top:1px solid var(--dd-line)}
+html[data-dd-design][data-dd-kind=workspace] .forecast-list .entry h3{font-size:18px;line-height:1.35;margin:7px 0 5px;letter-spacing:-.015em}
+.forecast-list .entry h3 a{color:inherit;text-decoration:none}
+.forecast-list .entry h3 a:hover{text-decoration:underline;color:var(--dd-accent)}
+html[data-dd-design][data-dd-kind=workspace] .forecast-list .entry p{font-size:13px;line-height:1.5;color:var(--dd-muted);margin:6px 0 0}
+.forecast-list .entry .tag{font-size:11px;padding:3px 6px}
+html[data-dd-design][data-dd-kind=workspace] .service-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+html[data-dd-design][data-dd-kind=workspace] .task.task-featured{border-top:3px solid var(--dd-accent);padding-top:18px}
+html[data-dd-design][data-dd-kind=workspace] .task.task-featured h2{color:var(--dd-accent)}
+.home-calculator{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;padding:20px 0 30px;border-top:1px solid var(--dd-line);align-items:start}
+html[data-dd-design][data-dd-kind=workspace] .home-calculator>div>h2{font-size:30px;line-height:1.2;max-width:23ch;margin:10px 0 18px}
+.home-calculator>div>p{max-width:48ch;color:var(--dd-muted)}
+html[data-dd-design][data-dd-kind=workspace] .home-calculator .start{margin:0;padding:24px}
+html[data-dd-design][data-dd-kind=workspace] .home-calculator .start h2{font-size:24px;margin:0 0 22px}
+@media(max-width:1100px){html[data-dd-design][data-dd-kind=workspace] .forecast-hero{gap:32px;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}html[data-dd-design][data-dd-kind=workspace] .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.forecast-preview{padding-left:22px}.home-calculator{gap:32px}}
+@media(max-width:1050px){html[data-dd-design][data-dd-kind=workspace] .top nav{flex-wrap:nowrap;overflow-x:auto;min-width:0;max-width:100%;gap:16px;padding-bottom:3px;scrollbar-width:thin;overscroll-behavior-x:contain}html[data-dd-design][data-dd-kind=workspace] .top nav a{flex:0 0 auto;white-space:nowrap}}
+@media(max-width:720px){
+ html[data-dd-design][data-dd-kind=workspace] .forecast-hero{display:block;padding-bottom:28px}
+ html[data-dd-design][data-dd-kind=workspace] .forecast-hero h1{font-size:36px;max-width:17ch;margin-bottom:18px}
+ .forecast-kicker{font-size:13px;margin-bottom:10px}
+ .forecast-lead{font-size:17px;line-height:1.5;margin-bottom:18px}
+ .forecast-actions{display:block}
+ .forecast-actions .primary{width:100%;font-size:14px;padding:12px}
+ .forecast-open{font-size:14px}
+ .forecast-actions .forecast-open{margin-top:6px}
+ .forecast-note{font-size:12px;margin-top:8px}
+ .forecast-preview{border-left:0;border-top:1px solid var(--dd-line);padding:22px 0 0;margin-top:24px}
+ html[data-dd-design][data-dd-kind=workspace] .forecast-preview>h2{font-size:20px;margin-bottom:10px}
+ html[data-dd-design][data-dd-kind=workspace] .forecast-list .entry h3{font-size:17px}
+ html[data-dd-design][data-dd-kind=workspace] .service-grid{grid-template-columns:1fr;gap:0}
+ html[data-dd-design][data-dd-kind=workspace] .task.task-featured{padding-top:18px}
+ .home-calculator{display:block;padding-top:24px}
+ html[data-dd-design][data-dd-kind=workspace] .home-calculator>div>h2{font-size:26px;max-width:24ch}
+ html[data-dd-design][data-dd-kind=workspace] .home-calculator .start{margin-top:24px;padding:20px}
+}
+@media(max-width:370px){html[data-dd-design][data-dd-kind=workspace] .forecast-hero h1{font-size:32px}.forecast-lead{font-size:16px}.forecast-actions .primary{font-size:13px}}

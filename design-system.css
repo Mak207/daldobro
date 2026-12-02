@@ -147,6 +147,10 @@ html[data-dd-design][data-dd-kind=workspace] .result {border-top:3px solid var(-
 html[data-dd-design][data-dd-kind=workspace] .page-title h1 {font-size:44px}
 html[data-dd-design][data-dd-kind=workspace] .foot {padding-block:32px}
 
+/* The legislative-forecast service is the first visible navigation item. */
+html[data-dd-design][data-dd-kind=workspace] .top nav a.nav-alerts,
+html[data-dd-design] .dd-site-nav a.nav-alerts {font-weight:700;color:var(--dd-accent);background:var(--dd-soft);padding:6px 10px;border-radius:3px}
+
 /* Reference-specific density and honest data presentation. */
 html[data-dd-design][data-dd-page="indices.html"] .card {padding:28px;border:0;border-top:1px solid #aebcbc;border-radius:0;background:var(--dd-paper)!important;display:flow-root}
 html[data-dd-design][data-dd-page="indices.html"] .card h2 {font-size:24px;margin:0 0 14px}
