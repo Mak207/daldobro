@@ -47,7 +47,7 @@ function goBack(){
  const name=current();
  if(routeStack.at(-1)!==name)update();
  if(routeStack.length>1){routeStack.pop();backNavigation=true;location.hash=routeStack.at(-1);}
- else{const parents={routes:'market',laws:'market'};location.hash=parents[name]||'home';}
+ else{const parents={routes:'market',laws:'home'};location.hash=parents[name]||'home';}
 }
 if(tg){
  try{tg.ready?.();tg.expand?.();back?.onClick?.(goBack);document.documentElement.dataset.miniapp='true';}catch{}
