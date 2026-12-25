@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-24",
  "carrier": "FESCO",
  "routes": [
   {
@@ -10,7 +10,7 @@
    "mode": "море",
    "transit_days": 3,
    "n": 7,
-   "freq_per_week": 1.3
+   "freq_per_week": 1.1
   },
   {
    "line": "Лист1",
@@ -20,7 +20,7 @@
    "mode": "море",
    "transit_days": 3,
    "n": 3,
-   "freq_per_week": 1.3
+   "freq_per_week": 1.1
   },
   {
    "line": "Лист1",
@@ -29,8 +29,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 3,
-   "n": 6,
-   "freq_per_week": 0.9
+   "n": 9,
+   "freq_per_week": 1.2
   },
   {
    "line": "Лист1",
@@ -39,8 +39,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 3,
-   "n": 9,
-   "freq_per_week": 1.8
+   "n": 10,
+   "freq_per_week": 1.6
   },
   {
    "line": "Лист1",
@@ -49,8 +49,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 4,
-   "n": 6,
-   "freq_per_week": 0.9
+   "n": 8,
+   "freq_per_week": 1.2
   },
   {
    "line": "Лист1",
@@ -60,17 +60,7 @@
    "mode": "море",
    "transit_days": 5,
    "n": 6,
-   "freq_per_week": 1.3
-  },
-  {
-   "line": "Лист1",
-   "cn": "XINGANG",
-   "cn_ru": "Синьган (Тяньцзинь)",
-   "ru": "Владивосток",
-   "mode": "море",
-   "transit_days": 6,
-   "n": 6,
-   "freq_per_week": 1.3
+   "freq_per_week": 1.1
   },
   {
    "line": "Лист1",
@@ -79,8 +69,18 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 6,
+   "n": 8,
+   "freq_per_week": 1.2
+  },
+  {
+   "line": "Лист1",
+   "cn": "XINGANG",
+   "cn_ru": "Синьган (Тяньцзинь)",
+   "ru": "Владивосток",
+   "mode": "море",
+   "transit_days": 7,
    "n": 6,
-   "freq_per_week": 0.9
+   "freq_per_week": 1.1
   },
   {
    "line": "Лист1",
@@ -89,8 +89,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 7,
-   "n": 6,
-   "freq_per_week": 0.9
+   "n": 8,
+   "freq_per_week": 1.2
   },
   {
    "line": "Лист1",
@@ -99,8 +99,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 8,
-   "n": 4,
-   "freq_per_week": 0.9
+   "n": 7,
+   "freq_per_week": 1.2
   },
   {
    "line": "Лист1",
@@ -108,10 +108,10 @@
    "cn_ru": "Яньтянь (Шэньчжэнь)",
    "ru": "Владивосток",
    "mode": "море",
-   "transit_days": 8,
-   "n": 2,
-   "freq_per_week": 0.9
+   "transit_days": 12,
+   "n": 1,
+   "freq_per_week": 1.2
   }
  ],
- "checked_at": "2026-12-07T05:40:12.779015+00:00"
+ "checked_at": "2026-12-24T05:40:26.017585+00:00"
 }
