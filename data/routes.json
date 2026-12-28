@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-28",
  "carrier": "FESCO",
  "routes": [
   {
@@ -9,8 +9,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 3,
-   "n": 7,
-   "freq_per_week": 1.1
+   "n": 8,
+   "freq_per_week": 0.9
   },
   {
    "line": "Лист1",
@@ -19,8 +19,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 3,
-   "n": 3,
-   "freq_per_week": 1.1
+   "n": 4,
+   "freq_per_week": 0.9
   },
   {
    "line": "Лист1",
@@ -30,7 +30,7 @@
    "mode": "море",
    "transit_days": 3,
    "n": 9,
-   "freq_per_week": 1.2
+   "freq_per_week": 1.0
   },
   {
    "line": "Лист1",
@@ -39,8 +39,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 3,
-   "n": 10,
-   "freq_per_week": 1.6
+   "n": 11,
+   "freq_per_week": 1.4
   },
   {
    "line": "Лист1",
@@ -50,7 +50,7 @@
    "mode": "море",
    "transit_days": 4,
    "n": 8,
-   "freq_per_week": 1.2
+   "freq_per_week": 1.0
   },
   {
    "line": "Лист1",
@@ -59,8 +59,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 5,
-   "n": 6,
-   "freq_per_week": 1.1
+   "n": 7,
+   "freq_per_week": 0.9
   },
   {
    "line": "Лист1",
@@ -70,7 +70,7 @@
    "mode": "море",
    "transit_days": 6,
    "n": 8,
-   "freq_per_week": 1.2
+   "freq_per_week": 1.0
   },
   {
    "line": "Лист1",
@@ -79,8 +79,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 7,
-   "n": 6,
-   "freq_per_week": 1.1
+   "n": 7,
+   "freq_per_week": 0.9
   },
   {
    "line": "Лист1",
@@ -90,7 +90,7 @@
    "mode": "море",
    "transit_days": 7,
    "n": 8,
-   "freq_per_week": 1.2
+   "freq_per_week": 1.0
   },
   {
    "line": "Лист1",
@@ -100,7 +100,7 @@
    "mode": "море",
    "transit_days": 8,
    "n": 7,
-   "freq_per_week": 1.2
+   "freq_per_week": 1.0
   },
   {
    "line": "Лист1",
@@ -108,10 +108,10 @@
    "cn_ru": "Яньтянь (Шэньчжэнь)",
    "ru": "Владивосток",
    "mode": "море",
-   "transit_days": 12,
+   "transit_days": 13,
    "n": 1,
-   "freq_per_week": 1.2
+   "freq_per_week": 1.0
   }
  ],
- "checked_at": "2026-12-27T05:40:16.273056+00:00"
+ "checked_at": "2026-12-28T05:40:16.055717+00:00"
 }
