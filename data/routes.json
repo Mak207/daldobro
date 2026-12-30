@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-30",
  "carrier": "FESCO",
  "routes": [
   {
@@ -9,8 +9,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 3,
-   "n": 8,
-   "freq_per_week": 0.9
+   "n": 7,
+   "freq_per_week": 1.0
   },
   {
    "line": "Лист1",
@@ -20,7 +20,7 @@
    "mode": "море",
    "transit_days": 3,
    "n": 4,
-   "freq_per_week": 0.9
+   "freq_per_week": 1.0
   },
   {
    "line": "Лист1",
@@ -29,8 +29,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 3,
-   "n": 9,
-   "freq_per_week": 1.0
+   "n": 8,
+   "freq_per_week": 1.2
   },
   {
    "line": "Лист1",
@@ -49,8 +49,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 4,
-   "n": 8,
-   "freq_per_week": 1.0
+   "n": 7,
+   "freq_per_week": 1.2
   },
   {
    "line": "Лист1",
@@ -60,7 +60,7 @@
    "mode": "море",
    "transit_days": 5,
    "n": 7,
-   "freq_per_week": 0.9
+   "freq_per_week": 1.0
   },
   {
    "line": "Лист1",
@@ -69,8 +69,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 6,
-   "n": 8,
-   "freq_per_week": 1.0
+   "n": 7,
+   "freq_per_week": 1.2
   },
   {
    "line": "Лист1",
@@ -80,7 +80,7 @@
    "mode": "море",
    "transit_days": 7,
    "n": 7,
-   "freq_per_week": 0.9
+   "freq_per_week": 1.0
   },
   {
    "line": "Лист1",
@@ -89,8 +89,8 @@
    "ru": "Владивосток",
    "mode": "море",
    "transit_days": 7,
-   "n": 8,
-   "freq_per_week": 1.0
+   "n": 7,
+   "freq_per_week": 1.2
   },
   {
    "line": "Лист1",
@@ -100,18 +100,8 @@
    "mode": "море",
    "transit_days": 8,
    "n": 7,
-   "freq_per_week": 1.0
-  },
-  {
-   "line": "Лист1",
-   "cn": "YANTIAN",
-   "cn_ru": "Яньтянь (Шэньчжэнь)",
-   "ru": "Владивосток",
-   "mode": "море",
-   "transit_days": 13,
-   "n": 1,
-   "freq_per_week": 1.0
+   "freq_per_week": 1.2
   }
  ],
- "checked_at": "2026-12-29T05:40:15.995058+00:00"
+ "checked_at": "2026-12-30T05:40:17.685001+00:00"
 }
